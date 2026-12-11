@@ -129,6 +129,16 @@ table.t td.n,table.t th.n{text-align:right}
 .qpnums b{font-size:22px;display:block;line-height:1.1}
 @media(max-width:560px){.qpcard{grid-template-columns:1fr}.qpcard .btn{width:100%}}
 @media(max-width:440px){.brand{display:none}nav.tabs{margin-left:0;width:100%;justify-content:space-between}.tab{padding:0 8px}}
+.fcat h2{font-size:22px;margin:26px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--blue)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fname{font-weight:700;font-size:15px}
+.fcard .fx{display:block;font-size:20px;margin:4px 0}
+.fcard p{margin:0;font-size:14px;color:var(--mut)}
+.fx{font-family:"Cambria Math","STIX Two Math",Cambria,Georgia,serif;font-weight:600;font-size:24px;white-space:normal}
+.fx.sm{font-size:18px}
+.qfb .fx.sm{font-size:17px}
+@media print{.top,.row,.backtop{display:none}.view{padding-top:0}.fcard{break-inside:avoid}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
 @media(max-width:560px){.brand span{display:none}.tab{padding:0 10px;font-size:14px}.tab .lg{display:none}}
 @media(min-width:561px){.tab .sh{display:none}}
@@ -150,7 +160,8 @@ table.t td.n,table.t th.n{text-align:right}
 
 <main class="view" id="v-home"><div class="wrap" id="homebody"></div></main>
 <main class="view" id="v-quick" hidden><div class="qp" id="qp"></div></main>
-<main class="view" id="v-guide" hidden><div class="wrap guide" id="guidebody"><h1 id="afoqt-study-guide">AFOQT study guide</h1><p class="mut small">From your AFOQT Study Guide, December 2026. Times and counts are Form T.</p><nav class="toc"><a href="#your-situation-and-open-questions" onclick="event.preventDefault();document.getElementById('your-situation-and-open-questions').scrollIntoView({behavior:'smooth'})">Your situation and open questions</a><a href="#current-test-format" onclick="event.preventDefault();document.getElementById('current-test-format').scrollIntoView({behavior:'smooth'})">Current test format</a><a href="#subtests-in-test-order" onclick="event.preventDefault();document.getElementById('subtests-in-test-order').scrollIntoView({behavior:'smooth'})">Subtests, in test order</a><a href="#composite-map" onclick="event.preventDefault();document.getElementById('composite-map').scrollIntoView({behavior:'smooth'})">Composite map</a><a href="#scoring-strategy" onclick="event.preventDefault();document.getElementById('scoring-strategy').scrollIntoView({behavior:'smooth'})">Scoring strategy</a><a href="#subtest-tactics" onclick="event.preventDefault();document.getElementById('subtest-tactics').scrollIntoView({behavior:'smooth'})">Subtest tactics</a><a href="#12-week-study-plan" onclick="event.preventDefault();document.getElementById('12-week-study-plan').scrollIntoView({behavior:'smooth'})">12-week study plan</a><a href="#sources" onclick="event.preventDefault();document.getElementById('sources').scrollIntoView({behavior:'smooth'})">Sources</a></nav><p>Your goal is 17X (Cyberspace Operations, non-rated), so this guide puts most of your hours into the <b>Academic Aptitude, Verbal and Quantitative</b> composites. Pilot, CSO and ABM only matter if you want a rated backup.</p>
+<main class="view" id="v-formulas" hidden><div class="wrap" id="fbody"></div></main>
+<main class="view" id="v-guide" hidden><div class="wrap guide" id="guidebody"><p><a class="btn sm" href="#formulas" style="display:inline-flex;align-items:center;text-decoration:none">Open the formula sheet →</a></p><h1 id="afoqt-study-guide">AFOQT study guide</h1><p class="mut small">From your AFOQT Study Guide, December 2026. Times and counts are Form T.</p><nav class="toc"><a href="#your-situation-and-open-questions" onclick="event.preventDefault();document.getElementById('your-situation-and-open-questions').scrollIntoView({behavior:'smooth'})">Your situation and open questions</a><a href="#current-test-format" onclick="event.preventDefault();document.getElementById('current-test-format').scrollIntoView({behavior:'smooth'})">Current test format</a><a href="#subtests-in-test-order" onclick="event.preventDefault();document.getElementById('subtests-in-test-order').scrollIntoView({behavior:'smooth'})">Subtests, in test order</a><a href="#composite-map" onclick="event.preventDefault();document.getElementById('composite-map').scrollIntoView({behavior:'smooth'})">Composite map</a><a href="#scoring-strategy" onclick="event.preventDefault();document.getElementById('scoring-strategy').scrollIntoView({behavior:'smooth'})">Scoring strategy</a><a href="#subtest-tactics" onclick="event.preventDefault();document.getElementById('subtest-tactics').scrollIntoView({behavior:'smooth'})">Subtest tactics</a><a href="#12-week-study-plan" onclick="event.preventDefault();document.getElementById('12-week-study-plan').scrollIntoView({behavior:'smooth'})">12-week study plan</a><a href="#sources" onclick="event.preventDefault();document.getElementById('sources').scrollIntoView({behavior:'smooth'})">Sources</a></nav><p>Your goal is 17X (Cyberspace Operations, non-rated), so this guide puts most of your hours into the <b>Academic Aptitude, Verbal and Quantitative</b> composites. Pilot, CSO and ABM only matter if you want a rated backup.</p>
 <h2 id="your-situation-and-open-questions">Your situation and open questions</h2>
 <ul class=tasks><li><b>Target:</b> 17X Cyberspace Operations. Not pilot.</li><li><b>Test date:</b> not set yet. The plan below assumes a 12-week runway; compress or stretch it once you book.</li><li><b>Attempts:</b> first attempt. You get two (a third needs a waiver), at least 90 days apart, so make this one count and don't book until your midpoint practice scores are near target.</li><li><b>Route:</b> Officer Training School. Your recruiter schedules the test, and the OTS selection board scores your whole packet (degree, GPA, AFOQT, interview, fitness). A strong AFOQT is one of the few parts you can still raise quickly.</li><li><label><input type="checkbox">Ask your recruiter what AFOQT scores recent 17X selects had, and how soon they can get you a test seat.</label></li></ul>
 <h2 id="current-test-format">Current test format</h2>
@@ -209,16 +220,16 @@ const busy = v => { try { return !!(frames[v].srcdoc && win(v).appBusy && win(v)
 /* ---------- routing: hash, so the phone/browser back button works ---------- */
 let cur = null, pendingLeave = null;
 function show(v) {
-  if (!['home', 'quick', 'practice', 'drills', 'guide'].includes(v)) v = 'home';
+  if (!['home', 'quick', 'practice', 'drills', 'guide', 'formulas'].includes(v)) v = 'home';
   cur = v;
-  $('#v-home').hidden = v !== 'home'; $('#v-guide').hidden = v !== 'guide'; $('#v-quick').hidden = v !== 'quick';
+  $('#v-home').hidden = v !== 'home'; $('#v-guide').hidden = v !== 'guide'; $('#v-quick').hidden = v !== 'quick'; $('#v-formulas').hidden = v !== 'formulas'; if (v === 'formulas') $('#fbody').innerHTML = formulaPage();
   for (const k in frames) frames[k].hidden = k !== v;
   if (frames[v]) ensure(v);
   if (v === 'home') renderHome();
   if (v === 'quick') startQuick();
   document.querySelectorAll('.tab').forEach(b => { if (b.dataset.v === v) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   markBusy();
-  if (v === 'home' || v === 'guide') scrollTo({ top: 0 });
+  if (v === 'home' || v === 'guide' || v === 'formulas') scrollTo({ top: 0 });
 }
 function go(v) { if (location.hash.slice(1) === v) show(v); else location.hash = v; }
 addEventListener('hashchange', () => show(location.hash.slice(1)));
@@ -287,7 +298,7 @@ function renderHome() {
   '<section class="card today"><h2>Today</h2><ul><li>15 minutes of vocabulary (a Word Knowledge sprint counts)</li><li>' + esc(W.work) + '</li></ul>' + focus +
   '<div class="row">' + quick + '</div>' +
   '<p class="small mut" style="margin:12px 0 4px">Quick sprints, about 2 to 8 minutes each:</p><div class="row">' +
-  btn('Word Knowledge sprint', 'drills', 'wk', 'sprint', 1) + btn('Verbal Analogies sprint', 'drills', 'va', 'sprint', 1) + btn('Arithmetic sprint', 'drills', 'ar', 'sprint', 1) + btn('Math Knowledge sprint', 'drills', 'mk', 'sprint', 1) + btn('Reading sprint', 'drills', 'rc', 'sprint', 1) + '</div></section>' +
+  btn('Word Knowledge sprint', 'drills', 'wk', 'sprint', 1) + btn('Verbal Analogies sprint', 'drills', 'va', 'sprint', 1) + btn('Arithmetic sprint', 'drills', 'ar', 'sprint', 1) + btn('Math Knowledge sprint', 'drills', 'mk', 'sprint', 1) + btn('Reading sprint', 'drills', 'rc', 'sprint', 1) + '<a class="btn ghost sm" href="#formulas" style="display:inline-flex;align-items:center;text-decoration:none">Formula sheet</a></div></section>' +
 
   '<div class="grid2"><section class="card"><h2>Your scores</h2>' +
   (st.some(x => x.n) ? '' : '<p class="small mut">No runs yet. Every practice set and drill you finish shows up here.</p>') +
@@ -331,11 +342,76 @@ function reloadApps() { POOL = null; QS = null; for (const v in frames) if (fram
 /* score lists inside the apps refresh when you return to them */
 addEventListener('hashchange', () => { for (const v in frames) if (v === cur && frames[v].srcdoc && !busy(v)) { try { win(v).appHome(); } catch (e) {} } });
 
+/* ---------- formula sheet + flashcards ---------- */
+/* [category, name, formula (html), when to use / tip] */
+const FORMULAS = [
+ ['Arithmetic and word problems', 'Distance, rate and time', 'd = r × t', 'Time = d ÷ r and rate = d ÷ t. Keep units matched (miles and hours, not miles and minutes).'],
+ ['Arithmetic and word problems', 'Average (mean)', 'average = sum ÷ number of items', 'Missing-score problems: needed sum = target average × count, then subtract what you have.'],
+ ['Arithmetic and word problems', 'Percent of a number', 'part = percent × whole', 'Write the percent as a decimal: 35% = 0.35.'],
+ ['Arithmetic and word problems', 'Percent change', 'percent change = (new − old) ÷ old × 100', 'Always divide by the original (old) value.'],
+ ['Arithmetic and word problems', 'Simple interest', 'I = P × r × t', 'P = principal, r = yearly rate as a decimal, t = years. Total owed = P + I.'],
+ ['Arithmetic and word problems', 'Compound interest (yearly)', 'A = P(1 + r)<sup>t</sup>', 'Each year earns interest on the new total.'],
+ ['Arithmetic and word problems', 'Combined work rate', '1/T = 1/a + 1/b', 'a and b are each worker\'s time alone; T is the time together. Shortcut for two: T = ab ÷ (a + b).'],
+ ['Arithmetic and word problems', 'Mixture', 'c<sub>1</sub>v<sub>1</sub> + c<sub>2</sub>v<sub>2</sub> = c(v<sub>1</sub> + v<sub>2</sub>)', 'Concentration × volume = amount of the pure substance; amounts add.'],
+ ['Arithmetic and word problems', 'Proportion (cross-multiply)', 'a/b = c/d, so a × d = b × c', 'Use for scale, recipe and rate-comparison problems.'],
+ ['Arithmetic and word problems', 'Profit', 'profit = revenue − cost', 'Percent markup = (price − cost) ÷ cost × 100.'],
+ ['Arithmetic and word problems', 'Probability', 'P = favorable outcomes ÷ total outcomes', 'Two independent events both happening: multiply their probabilities.'],
+ ['Geometry', 'Area of a rectangle', 'A = l × w', 'Perimeter = 2l + 2w.'],
+ ['Geometry', 'Area of a square', 'A = s<sup>2</sup>', 'Perimeter = 4s.'],
+ ['Geometry', 'Area of a triangle', 'A = ½ × b × h', 'The height is perpendicular to the base, not the slanted side.'],
+ ['Geometry', 'Area of a parallelogram', 'A = b × h', 'Same as a rectangle, but use the perpendicular height.'],
+ ['Geometry', 'Area of a trapezoid', 'A = ½(b<sub>1</sub> + b<sub>2</sub>) × h', 'Average the two parallel sides, then multiply by the height.'],
+ ['Geometry', 'Area of a circle', 'A = πr<sup>2</sup>', 'If you are given the diameter, halve it first. Use π ≈ 3.14 or 22/7.'],
+ ['Geometry', 'Circumference of a circle', 'C = 2πr = πd', 'Distance around the circle.'],
+ ['Geometry', 'Pythagorean theorem', 'a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup>', 'Right triangles only; c is the hypotenuse. Know the triples 3-4-5, 5-12-13, 8-15-17 and their multiples.'],
+ ['Geometry', 'Angles in a triangle', 'sum of angles = 180°', 'A straight line is also 180°; around a point is 360°.'],
+ ['Geometry', 'Interior angles of a polygon', 'sum = (n − 2) × 180°', 'n = number of sides. Each angle of a regular polygon = sum ÷ n.'],
+ ['Geometry', '45-45-90 triangle', 'sides x, x, x√2', 'The hypotenuse is a leg times √2.'],
+ ['Geometry', '30-60-90 triangle', 'sides x, x√3, 2x', 'The short leg is opposite 30°; the hypotenuse is twice the short leg.'],
+ ['Geometry', 'Volume of a rectangular box', 'V = l × w × h', 'Surface area = 2(lw + lh + wh).'],
+ ['Geometry', 'Volume of a cube', 'V = s<sup>3</sup>', 'Surface area = 6s<sup>2</sup>.'],
+ ['Geometry', 'Volume of a cylinder', 'V = πr<sup>2</sup>h', 'Area of the circular base times the height.'],
+ ['Geometry', 'Volume of a cone', 'V = ⅓πr<sup>2</sup>h', 'One third of the cylinder with the same base and height.'],
+ ['Geometry', 'Volume of a sphere', 'V = 4/3 πr<sup>3</sup>', 'Surface area = 4πr<sup>2</sup>.'],
+ ['Algebra and coordinates', 'Slope of a line', 'm = (y<sub>2</sub> − y<sub>1</sub>) ÷ (x<sub>2</sub> − x<sub>1</sub>)', 'Rise over run. Parallel lines have equal slopes; perpendicular slopes multiply to −1.'],
+ ['Algebra and coordinates', 'Slope-intercept form', 'y = mx + b', 'm is the slope; b is where the line crosses the y-axis.'],
+ ['Algebra and coordinates', 'Distance between two points', 'd = √[(x<sub>2</sub> − x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub> − y<sub>1</sub>)<sup>2</sup>]', 'It is the Pythagorean theorem on the coordinate grid.'],
+ ['Algebra and coordinates', 'Midpoint', '((x<sub>1</sub> + x<sub>2</sub>)/2, (y<sub>1</sub> + y<sub>2</sub>)/2)', 'Average the x values and average the y values.'],
+ ['Algebra and coordinates', 'Quadratic formula', 'x = [−b ± √(b<sup>2</sup> − 4ac)] ÷ 2a', 'For ax<sup>2</sup> + bx + c = 0. Try factoring first; it is usually faster on the test.'],
+ ['Algebra and coordinates', 'Square of a sum', '(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>', 'Not a<sup>2</sup> + b<sup>2</sup>: the middle term is the classic trap.'],
+ ['Algebra and coordinates', 'Difference of squares', 'a<sup>2</sup> − b<sup>2</sup> = (a + b)(a − b)', 'Also a mental-math trick: 49 × 51 = 50<sup>2</sup> − 1.'],
+ ['Algebra and coordinates', 'Multiplying powers', 'x<sup>a</sup> · x<sup>b</sup> = x<sup>a+b</sup>', 'Dividing: x<sup>a</sup> ÷ x<sup>b</sup> = x<sup>a−b</sup>.'],
+ ['Algebra and coordinates', 'Power of a power', '(x<sup>a</sup>)<sup>b</sup> = x<sup>ab</sup>', 'Multiply the exponents.'],
+ ['Algebra and coordinates', 'Negative and zero exponents', 'x<sup>−a</sup> = 1/x<sup>a</sup> and x<sup>0</sup> = 1', 'Any nonzero number to the zero power is 1.'],
+ ['Units to know', 'Length (US)', '12 in = 1 ft · 3 ft = 1 yd · 5,280 ft = 1 mile', '1 nautical mile ≈ 6,076 ft; a knot is 1 nautical mile per hour.'],
+ ['Units to know', 'Volume (US)', '2 cups = 1 pt · 2 pt = 1 qt · 4 qt = 1 gal', 'So 1 gallon = 16 cups.'],
+ ['Units to know', 'Weight and time', '16 oz = 1 lb · 2,000 lb = 1 ton · 60 min = 1 hr', '3,600 seconds = 1 hour.'],
+ ['Units to know', 'Metric prefixes', 'kilo = 1,000 · centi = 1/100 · milli = 1/1,000', '1 km = 1,000 m; 1 m = 100 cm; 1 L = 1,000 mL.'],
+];
+const FCATS = [...new Set(FORMULAS.map(f => f[0]))];
+function formulaPage() {
+  return '<div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="btn ghost sm" data-goto="home">← Home</button><button class="btn sm" data-qgo="form">Drill these as flashcards →</button></div>' +
+    '<h1 style="font-size:clamp(28px,4vw,38px);margin:10px 0 6px">Formula sheet</h1>' +
+    '<p class="mut" style="margin-top:0;max-width:68ch">The AFOQT gives you scratch paper but no formulas and no calculator, so these have to be memorized. The official information pamphlet lists only scratch paper. Drill them in Quick Play with the <b>Formulas</b> chip until they come instantly.</p>' +
+    FCATS.map(c => '<section class="fcat"><h2>' + c + '</h2><div class="fgrid">' + FORMULAS.filter(f => f[0] === c).map(f => '<div class="fcard"><div class="fname">' + f[1] + '</div><div class="fx">' + f[2] + '</div><p>' + f[3] + '</p></div>').join('') + '</div></section>').join('');
+}
+function formulaItem(q) {
+  const idx = FORMULAS.map((_, i) => i), recent = new Set(q.recent);
+  const c = idx.filter(i => !recent.has('f' + i)).sort(() => Math.random() - .5).slice(0, 8);
+  const i = pickWeighted(c.length ? c : idx, j => itemWeight(q, 'f' + j)), F = FORMULAS[i];
+  const same = idx.filter(j => j !== i && FORMULAS[j][0] === F[0]).sort(() => Math.random() - .5);
+  const other = idx.filter(j => j !== i && FORMULAS[j][0] !== F[0]).sort(() => Math.random() - .5);
+  const wrong = same.concat(other).slice(0, 4), opts = [i, ...wrong].sort(() => Math.random() - .5);
+  const toFormula = Math.random() < .6;
+  return { sub: 'f', key: 'f' + i, q: toFormula ? 'Which is the formula for <b>' + F[1].toLowerCase() + '</b>?' : '<span class="fx">' + F[2] + '</span><div class="mut" style="font-size:15px;font-weight:500;margin-top:6px">What does this formula give you?</div>',
+    ch: opts.map(j => toFormula ? '<span class="fx sm">' + FORMULAS[j][2] + '</span>' : FORMULAS[j][1]), a: opts.indexOf(i), ex: '<b>' + F[1] + ':</b> <span class="fx sm">' + F[2] + '</span>. ' + F[3] };
+}
+
 /* ---------- Quick Play: endless untimed feed ---------- */
 const K_QP = 'afoqt-quick-v1';
-const QSUB = { wk: ['Word Knowledge', 'Closest in meaning'], va: ['Verbal Analogies', 'Complete the analogy'], ar: ['Arithmetic Reasoning', 'Word problem'], mk: ['Math Knowledge', 'Solve'], rc: ['Reading Comprehension', 'Answer from the passage'] };
-const QGROUP = [['mix', 'Mix', ['wk', 'va', 'ar', 'mk', 'rc']], ['vocab', 'Vocab', ['wk']], ['ana', 'Analogies', ['va']], ['math', 'Math', ['ar', 'mk']], ['read', 'Reading', ['rc']]];
-const qpLoad = () => { const q = LS.get(K_QP, {}); q.days = q.days || {}; q.items = q.items || {}; q.sub = q.sub || {}; q.queue = q.queue || []; q.total = q.total || 0; q.recent = q.recent || []; q.group = q.group || 'mix'; return q; };
+const QSUB = { wk: ['Word Knowledge', 'Closest in meaning'], va: ['Verbal Analogies', 'Complete the analogy'], ar: ['Arithmetic Reasoning', 'Word problem'], mk: ['Math Knowledge', 'Solve'], rc: ['Reading Comprehension', 'Answer from the passage'], f: ['Formula flashcards', 'Recall the formula'] };
+const QGROUP = [['mix', 'Mix', ['wk', 'va', 'ar', 'mk', 'rc', 'f']], ['vocab', 'Vocab', ['wk']], ['ana', 'Analogies', ['va']], ['math', 'Math', ['ar', 'mk', 'f']], ['read', 'Reading', ['rc']], ['form', 'Formulas', ['f']]];
+const qpLoad = () => { const q = LS.get(K_QP, {}); if (q.group && !QGROUP.some(g => g[0] === q.group)) q.group = 'mix'; q.days = q.days || {}; q.items = q.items || {}; q.sub = q.sub || {}; q.queue = q.queue || []; q.total = q.total || 0; q.recent = q.recent || []; q.group = q.group || 'mix'; return q; };
 const qpSave = q => LS.set(K_QP, q);
 function streak(q) {
   let d = today(), n = 0;
@@ -362,14 +438,16 @@ function pickWeighted(list, wf) { const ws = list.map(wf), t = ws.reduce((a, b) 
 function nextItem() {
   const q = qpLoad(), subs = QGROUP.find(g => g[0] === q.group)[2];
   // 1. a missed question that is due comes back
-  const due = q.queue.findIndex(x => x.due <= q.total && subs.includes(x.it.sub));
-  if (due >= 0) { const it = q.queue[due].it; q.queue.splice(due, 1); qpSave(q); return { ...it, again: true }; }
+  QS.gap = (QS.gap || 0) + 1;
+  const due = QS.gap < 3 ? -1 : q.queue.findIndex(x => x.due <= q.total && subs.includes(x.it.sub));
+  if (due >= 0) { QS.gap = 0; const it = q.queue[due].it; q.queue.splice(due, 1); qpSave(q); return { ...it, again: true }; }
   // 2. continue a reading passage
   if (QS.rc && subs.includes('rc') && QS.rc.left.length) { const P = QS.rc.p, i = QS.rc.left.shift(); const x = P.qs[i]; return { sub: 'rc', key: 'rc' + P.id + i, ...x, pass: P.text, ptitle: P.title, pn: QS.rc.n - QS.rc.left.length, pt: QS.rc.n }; }
   QS.rc = null;
   // 3. choose a subtest, leaning toward the ones you miss more
-  const base = { wk: 1.2, va: 1, ar: 1, mk: 1, rc: .7 };
+  const base = { wk: 1.2, va: 1, ar: 1, mk: 1, rc: .7, f: .45 };
   const sub = pickWeighted(subs, k => base[k] * (0.6 + 1.4 * (q.sub[k] ? q.sub[k].e : .3)));
+  if (sub === 'f') return formulaItem(q);
   const recent = new Set(q.recent);
   if (sub === 'rc') {
     const P = pickWeighted(POOL.rc, p => { const un = p.qs.filter((_, i) => !q.items['rc' + p.id + i]).length, wr = p.qs.filter((_, i) => (q.items['rc' + p.id + i] || {}).w).length; return 1 + un + 3 * wr; });
@@ -416,7 +494,7 @@ function renderQuick() {
     '<div class="qstem">' + (it.sub === 'wk' ? '<div class="mut" style="font-size:15px;font-weight:500">' + QSUB.wk[1] + ':</div>' : '') + it.q + '</div>' +
     '<div class="qopts">' + it.ch.map(opt).join('') + '</div>' +
     (done ? '<div class="qfb' + (QS.picked === it.a ? '' : ' wrong') + '"><b>' + (QS.picked === it.a ? 'Correct.' : 'Answer: ' + L[it.a] + '. It will come back in a few questions.') + '</b> ' + it.ex + '</div>' : '') +
-    '<p class="qhint">No timer and nothing to finish. Stop whenever you like; your streak and stats save after every answer.' + (acc.length ? '</p><p class="qacc">Your Quick Play accuracy: ' + acc.join(' · ') : '') + '</p>' +
+    '<p class="qhint">No timer and nothing to finish. Stop whenever you like; your streak and stats save after every answer. <a href="#formulas">Open the formula sheet</a>.' + (acc.length ? '</p><p class="qacc">Your Quick Play accuracy: ' + acc.join(' · ') : '') + '</p>' +
     (done ? '<div class="qnext"><button class="btn" id="qnext">Next question →</button></div>' : '');
 }
 document.addEventListener('click', e => {
@@ -424,6 +502,8 @@ document.addEventListener('click', e => {
   const g = e.target.closest('[data-qg]'); if (g) { const q = qpLoad(); q.group = g.dataset.qg; qpSave(q); QS.rc = null; if (QS.picked !== null || !QGROUP.find(x => x[0] === q.group)[2].includes(QS.it.sub)) nextQ(); else renderQuick(); return; }
   if (e.target.closest('#qnext')) nextQ();
   if (e.target.closest('[data-quick]')) go('quick');
+  const gt = e.target.closest('[data-goto]'); if (gt) go(gt.dataset.goto);
+  const qg = e.target.closest('[data-qgo]'); if (qg) { const q = qpLoad(); q.group = qg.dataset.qgo; qpSave(q); if (QS) { QS.it = null; QS.rc = null; } go('quick'); }
 });
 document.addEventListener('keydown', e => {
   if (cur !== 'quick' || !QS || !QS.it || e.metaKey || e.ctrlKey || e.altKey) return;
