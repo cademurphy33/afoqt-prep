@@ -104,6 +104,26 @@ table.t td.n,table.t th.n{text-align:right}
 .chipsel button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .qtag{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--lk);margin:0 0 4px}
 .qtag .again{background:var(--y);color:#111;border-radius:999px;padding:1px 8px;margin-left:6px;letter-spacing:0;text-transform:none}
+.chipsel.subsel{margin-top:-4px}
+.chipsel.subsel button{font-size:13px;min-height:32px;padding:3px 10px;font-weight:500}
+.qfig{background:#f6f1e6;border-radius:10px;padding:10px;display:flex;justify-content:center;margin:4px 0 12px}
+.qfig .pile{width:100%;max-width:520px;height:auto;max-height:340px}
+.qdials{display:flex;gap:14px;justify-content:center;margin:4px 0 10px}
+.qdials figure{margin:0;text-align:center;font-size:13px;color:var(--mut)}
+.qdials .dial{width:min(170px,40vw);height:auto;display:block}
+.qopts.pics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qopts.pics .qo{flex-direction:column;align-items:flex-start;gap:6px;padding:8px}
+.qopts.pics .qo>span:last-child{width:100%;background:#dfe9f5;border-radius:6px}
+.qopts .plane{display:block;width:100%;height:auto;max-height:150px}
+.qtable{overflow:auto;max-height:46vh;border:1px solid var(--line);border-radius:8px;margin:4px 0 12px;-webkit-overflow-scrolling:touch}
+table.tr{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.tr th,table.tr td{padding:3px 5px;text-align:right;border-right:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
+table.tr thead th{position:sticky;top:0;background:var(--blue2);z-index:2}
+table.tr tbody th{position:sticky;left:0;background:var(--blue2);z-index:1}
+table.tr th.corner{left:0;z-index:3;font-size:12px}
+table.tr tr:nth-child(5n) td{border-bottom:2px solid var(--line)}
+table.tr td.hit{background:var(--y);color:#111;font-weight:800;outline:2px solid #111}
+.qstem .trq{font-size:24px;font-weight:800;white-space:pre}
 .qpass{background:var(--card);border-left:4px solid var(--blue);border-radius:6px;padding:10px 14px;margin:6px 0 12px;font-size:15px}
 .qpass summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--lk)}
 .qpass p{margin:8px 0 0}
@@ -390,7 +410,7 @@ const FORMULAS = [
 ];
 const FCATS = [...new Set(FORMULAS.map(f => f[0]))];
 function formulaPage() {
-  return '<div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="btn ghost sm" data-goto="home">← Home</button><button class="btn sm" data-qgo="form">Drill these as flashcards →</button></div>' +
+  return '<div class="row" style="justify-content:space-between;margin-bottom:6px"><button class="btn ghost sm" data-goto="home">← Home</button><button class="btn sm" data-qgo="math:f">Drill these as flashcards →</button></div>' +
     '<h1 style="font-size:clamp(28px,4vw,38px);margin:10px 0 6px">Formula sheet</h1>' +
     '<p class="mut" style="margin-top:0;max-width:68ch">The AFOQT gives you scratch paper but no formulas and no calculator, so these have to be memorized. The official information pamphlet lists only scratch paper. Drill them in Quick Play with the <b>Formulas</b> chip until they come instantly.</p>' +
     FCATS.map(c => '<section class="fcat"><h2>' + c + '</h2><div class="fgrid">' + FORMULAS.filter(f => f[0] === c).map(f => '<div class="fcard"><div class="fname">' + f[1] + '</div><div class="fx">' + f[2] + '</div><p>' + f[3] + '</p></div>').join('') + '</div></section>').join('');
@@ -409,9 +429,11 @@ function formulaItem(q) {
 
 /* ---------- Quick Play: endless untimed feed ---------- */
 const K_QP = 'afoqt-quick-v1';
-const QSUB = { wk: ['Word Knowledge', 'Closest in meaning'], va: ['Verbal Analogies', 'Complete the analogy'], ar: ['Arithmetic Reasoning', 'Word problem'], mk: ['Math Knowledge', 'Solve'], rc: ['Reading Comprehension', 'Answer from the passage'], f: ['Formula flashcards', 'Recall the formula'] };
-const QGROUP = [['mix', 'Mix', ['wk', 'va', 'ar', 'mk', 'rc', 'f']], ['vocab', 'Vocab', ['wk']], ['ana', 'Analogies', ['va']], ['math', 'Math', ['ar', 'mk', 'f']], ['read', 'Reading', ['rc']], ['form', 'Formulas', ['f']]];
-const qpLoad = () => { const q = LS.get(K_QP, {}); if (q.group && !QGROUP.some(g => g[0] === q.group)) q.group = 'mix'; q.days = q.days || {}; q.items = q.items || {}; q.sub = q.sub || {}; q.queue = q.queue || []; q.total = q.total || 0; q.recent = q.recent || []; q.group = q.group || 'mix'; return q; };
+const QSUB = { wk: ['Word Knowledge', 'Closest in meaning', 'Vocab'], va: ['Verbal Analogies', 'Complete the analogy', 'Analogies'], ar: ['Arithmetic Reasoning', 'Word problem', 'Arithmetic'], mk: ['Math Knowledge', 'Solve', 'Math Knowledge'], f: ['Formula flashcards', 'Recall the formula', 'Formulas'], rc: ['Reading Comprehension', 'Answer from the passage', 'Reading'], ps: ['Physical Science', 'Science', 'Science'], sj: ['Situational Judgment', 'Pick the action', 'Judgment'], tr: ['Table Reading', 'Find the value', 'Table Reading'], ic: ['Instrument Comprehension', 'Match the aircraft', 'Instruments'], bc: ['Block Counting', 'Count the touches', 'Blocks'], ai: ['Aviation Information', 'Aviation', 'Aviation Info'] };
+const QGROUP = [['mix', 'All', Object.keys(QSUB)], ['verbal', 'Verbal', ['wk', 'va']], ['math', 'Math', ['ar', 'mk', 'f']], ['read', 'Reading + Science', ['rc', 'ps']], ['sj', 'Judgment', ['sj']], ['avi', 'Spatial + Aviation', ['tr', 'ic', 'bc', 'ai']]];
+const QOLD = { vocab: ['verbal', 'wk'], ana: ['verbal', 'va'], form: ['math', 'f'] };   // groups from the first version of Quick Play
+const qSubs = q => { const g = QGROUP.find(x => x[0] === q.group)[2]; return q.only && g.includes(q.only) ? [q.only] : g; };
+const qpLoad = () => { const q = LS.get(K_QP, {}); if (QOLD[q.group]) [q.group, q.only] = QOLD[q.group]; if (q.group && !QGROUP.some(g => g[0] === q.group)) q.group = 'mix'; q.days = q.days || {}; q.items = q.items || {}; q.sub = q.sub || {}; q.queue = q.queue || []; q.total = q.total || 0; q.recent = q.recent || []; q.group = q.group || 'mix'; return q; };
 const qpSave = q => LS.set(K_QP, q);
 function streak(q) {
   let d = today(), n = 0;
@@ -429,14 +451,27 @@ function buildPool(dw, pw) {
   P.va = D.VA.map(r => ({ key: 'va' + r[0] + r[2], make: () => D.vaItem(r) })).concat(B.VA.map((x, i) => fromBank('va', i, x)));
   P.ar = B.AR.map((x, i) => fromBank('ar', i, x)); P.mk = B.MK.map((x, i) => fromBank('mk', i, x));
   P.gen = { ar: D.ar, mk: D.mk };
+  P.ps = B.PS.map((x, i) => fromBank('ps', i, x)); P.ai = B.AI.map((x, i) => fromBank('ai', i, x));
+  P.sj = pw.SJ.flatMap((S, si) => ['MOST', 'LEAST'].map(k => ({ key: 'sj' + si + k, make: () => ({ ...shuffle5(S.o.map(esc), k === 'MOST' ? S.m : S.l), q: 'Which action is the <b>' + k + '</b> effective?', ex: esc(S.e), pass: esc(S.s), ptitle: 'Scenario' }) })));
+  P.GEN = pw.GEN;
   P.rc = D.rc().map(p => ({ id: p.id, title: 'Passage', text: p.t, qs: p.qs.map(x => ({ q: x.q, ch: x.ch, a: x.a, ex: x.ex })) }))
     .concat(pw.RC.map((p, pi) => ({ id: 'p' + pi, title: p.t, text: esc(p.p), qs: p.q.map(([q, o, e]) => ({ ...shuffle5(o, 0), q: esc(q), ex: esc(e) })) })));
   return P;
 }
+const qshuf = (arr, r) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Table Reading, Instrument Comprehension and Block Counting come from the practice-set generators, a fresh batch at a time
+function genItem(sub) {
+  const G = QS.gen = QS.gen || {};
+  if (!G[sub] || !G[sub].length) { const b = POOL.GEN[sub.toUpperCase()](Math.random, qshuf); G[sub] = b.items.map(x => ({ ...x, table: b.table })); if (sub === 'tr') G[sub] = G[sub].slice(0, 8); }
+  const x = G[sub].shift(), e = esc(x.expl);
+  if (sub === 'tr') return { sub, key: 'gentr', q: '<span class="trq">' + esc(x.stem) + '</span>', ch: x.opts.map(esc), a: x.ans, ex: e, table: x.table, cell: x.cell, noq: true };
+  if (sub === 'ic') { const [a, c] = x.dials.split('</svg>'); return { sub, key: 'genic', q: esc(x.stem), ch: x.opts, a: x.ans, ex: e, pics: true, top: '<div class="qdials"><figure>' + a + '</svg><figcaption>Artificial horizon</figcaption></figure><figure>' + c + '</svg><figcaption>Compass</figcaption></figure></div>' }; }
+  return { sub, key: 'genbc', q: esc(x.stem), ch: x.opts.map(esc), a: x.ans, ex: e, top: '<div class="qfig">' + x.fig + '</div>' };
+}
 function itemWeight(q, key) { const s = q.items[key]; if (!s) return 3; if (s.w) return 6; return 1 / (1 + s.c); }
 function pickWeighted(list, wf) { const ws = list.map(wf), t = ws.reduce((a, b) => a + b, 0); let r = Math.random() * t; for (let i = 0; i < list.length; i++) { r -= ws[i]; if (r <= 0) return list[i]; } return list[list.length - 1]; }
 function nextItem() {
-  const q = qpLoad(), subs = QGROUP.find(g => g[0] === q.group)[2];
+  const q = qpLoad(), subs = qSubs(q);
   // 1. a missed question that is due comes back
   QS.gap = (QS.gap || 0) + 1;
   const due = QS.gap < 3 ? -1 : q.queue.findIndex(x => x.due <= q.total && subs.includes(x.it.sub));
@@ -445,9 +480,13 @@ function nextItem() {
   if (QS.rc && subs.includes('rc') && QS.rc.left.length) { const P = QS.rc.p, i = QS.rc.left.shift(); const x = P.qs[i]; return { sub: 'rc', key: 'rc' + P.id + i, ...x, pass: P.text, ptitle: P.title, pn: QS.rc.n - QS.rc.left.length, pt: QS.rc.n }; }
   QS.rc = null;
   // 3. choose a subtest, leaning toward the ones you miss more
-  const base = { wk: 1.2, va: 1, ar: 1, mk: 1, rc: .7, f: .45 };
+  // "All" leans on the subtests that feed the 17X composites (Verbal, Quantitative, Academic Aptitude)
+  const base = { wk: 1.2, va: 1, ar: 1, mk: 1, rc: .7, f: .45, ps: .5, sj: .4, tr: .25, ic: .25, bc: .25, ai: .3 };
+  // inside a filter group, subtests share evenly (reading comes 3 questions at a time, so it gets less)
+  if (q.group !== 'mix') for (const k in base) base[k] = k === 'rc' ? .45 : k === 'f' ? .45 : 1;
   const sub = pickWeighted(subs, k => base[k] * (0.6 + 1.4 * (q.sub[k] ? q.sub[k].e : .3)));
   if (sub === 'f') return formulaItem(q);
+  if (sub === 'tr' || sub === 'ic' || sub === 'bc') return genItem(sub);
   const recent = new Set(q.recent);
   if (sub === 'rc') {
     const P = pickWeighted(POOL.rc, p => { const un = p.qs.filter((_, i) => !q.items['rc' + p.id + i]).length, wr = p.qs.filter((_, i) => (q.items['rc' + p.id + i] || {}).w).length; return 1 + un + 3 * wr; });
@@ -456,9 +495,11 @@ function nextItem() {
     return nextItem();
   }
   if ((sub === 'ar' || sub === 'mk') && Math.random() < .7) { const it = POOL.gen[sub](); if (it) return { sub, key: 'gen' + sub, q: it.q, ch: it.ch, a: it.a, ex: it.ex }; }
-  const cands = POOL[sub].filter(x => !recent.has(x.key)); const c = []; for (let i = 0; i < 8 && cands.length; i++) c.push(cands.splice(Math.floor(Math.random() * cands.length), 1)[0]);
+  let cands = POOL[sub].filter(x => !recent.has(x.key));
+  if (!cands.length) { const last = new Set(q.recent.slice(-Math.ceil(POOL[sub].length / 2))); cands = POOL[sub].filter(x => !last.has(x.key)); }   // small banks (Situational Judgment) run out of unseen items
+  const c = []; for (let i = 0; i < 8 && cands.length; i++) c.push(cands.splice(Math.floor(Math.random() * cands.length), 1)[0]);
   const e = pickWeighted(c, x => itemWeight(q, x.key)), it = e.make();
-  return { sub, key: e.key, q: it.q, ch: it.ch, a: it.a, ex: it.ex };
+  return { sub, key: e.key, q: it.q, ch: it.ch, a: it.a, ex: it.ex, pass: it.pass, ptitle: it.ptitle };
 }
 function answer(i) {
   const it = QS.it; if (QS.picked !== null || i >= it.ch.length) return;
@@ -466,9 +507,10 @@ function answer(i) {
   q.total++; q.days[d] = q.days[d] || { n: 0, c: 0 }; q.days[d].n++; if (ok) q.days[d].c++;
   const s = q.sub[it.sub] = q.sub[it.sub] || { n: 0, c: 0, e: .3 }; s.n++; if (ok) s.c++; s.e = s.e * .85 + (ok ? 0 : 1) * .15;
   if (!it.key.startsWith('gen')) { const r = q.items[it.key] = q.items[it.key] || { n: 0, c: 0 }; r.n++; if (ok) r.c++; r.w = !ok; q.recent = q.recent.concat(it.key).slice(-25); }
-  if (!ok) { const keep = { ...it }; delete keep.again; q.queue = q.queue.filter(x => x.it.key !== it.key || it.key.startsWith('gen')).concat({ due: q.total + 4 + Math.floor(Math.random() * 4), it: keep }).slice(-40); }
+  if (!ok && !it.noq) { const keep = { ...it }; delete keep.again; q.queue = q.queue.filter(x => x.it.key !== it.key || it.key.startsWith('gen')).concat({ due: q.total + 4 + Math.floor(Math.random() * 4), it: keep }).slice(-40); }
   qpSave(q); QS.n++; if (ok) QS.c++;
   renderQuick();
+  if (it.cell) { const td = $('.qtable td[data-c="' + it.cell + '"]'); if (td) { td.classList.add('hit'); td.scrollIntoView({ block: 'center', inline: 'center' }); } }
   const fb = $('.qfb'); if (fb) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 function nextQ() { QS.it = nextItem(); QS.picked = null; renderQuick(); scrollTo({ top: 0 }); }
@@ -483,27 +525,30 @@ function startQuick() {
 }
 function renderQuick() {
   const q = qpLoad(), it = QS.it, td = q.days[iso(today())] || { n: 0, c: 0 }, done = QS.picked !== null;
+  const gsubs = QGROUP.find(g => g[0] === q.group)[2], only = gsubs.includes(q.only) ? q.only : '';
   const L = 'ABCDE';
   const opt = (c, i) => { const cls = done ? (i === it.a ? ' ok' : i === QS.picked ? ' bad' : '') : ''; return '<button class="qo' + cls + '" data-qa="' + i + '"' + (done ? ' disabled' : '') + '><span class="bub">' + L[i] + '</span><span>' + c + '</span></button>'; };
   const acc = Object.keys(QSUB).filter(k => q.sub[k] && q.sub[k].n).map(k => QSUB[k][0] + ' ' + Math.round(100 * q.sub[k].c / q.sub[k].n) + '% (' + q.sub[k].n + ')');
   $('#qp').innerHTML =
     '<div class="qstat"><div><b>' + streak(q) + '</b><span>day streak</span></div><div><b>' + td.n + '</b><span>answered today</span></div><div><b>' + (QS.n ? QS.c + '/' + QS.n : '–') + '</b><span>this session</span></div></div>' +
     '<div class="chipsel" role="group" aria-label="What to practice">' + QGROUP.map(g => '<button data-qg="' + g[0] + '" aria-pressed="' + (q.group === g[0]) + '">' + g[1] + '</button>').join('') + '</div>' +
+    (gsubs.length > 1 && q.group !== 'mix' ? '<div class="chipsel subsel" role="group" aria-label="Narrow to one subtest"><button data-qonly="" aria-pressed="' + !only + '">Mixed</button>' + gsubs.map(k => '<button data-qonly="' + k + '" aria-pressed="' + (only === k) + '">' + QSUB[k][2] + '</button>').join('') + '</div>' : '') +
     '<p class="qtag">' + QSUB[it.sub][0] + (it.pt ? ' · question ' + it.pn + ' of ' + it.pt + ' on this passage' : '') + (it.again ? '<span class="again">Missed earlier, try again</span>' : '') + '</p>' +
     (it.pass ? '<details class="qpass"' + (done && it.pn > 1 ? '' : ' open') + '><summary>' + esc(it.ptitle) + ' (tap to show or hide)</summary><p>' + it.pass + '</p></details>' : '') +
+    (it.top || '') + (it.table ? '<div class="qtable">' + it.table + '</div>' : '') +
     '<div class="qstem">' + (it.sub === 'wk' ? '<div class="mut" style="font-size:15px;font-weight:500">' + QSUB.wk[1] + ':</div>' : '') + it.q + '</div>' +
-    '<div class="qopts">' + it.ch.map(opt).join('') + '</div>' +
-    (done ? '<div class="qfb' + (QS.picked === it.a ? '' : ' wrong') + '"><b>' + (QS.picked === it.a ? 'Correct.' : 'Answer: ' + L[it.a] + '. It will come back in a few questions.') + '</b> ' + it.ex + '</div>' : '') +
+    '<div class="qopts' + (it.pics ? ' pics' : '') + '">' + it.ch.map(opt).join('') + '</div>' +
+    (done ? '<div class="qfb' + (QS.picked === it.a ? '' : ' wrong') + '"><b>' + (QS.picked === it.a ? 'Correct.' : 'Answer: ' + L[it.a] + '.' + (it.noq ? '' : ' It will come back in a few questions.')) + '</b> ' + it.ex + '</div>' : '') +
     '<p class="qhint">No timer and nothing to finish. Stop whenever you like; your streak and stats save after every answer. <a href="#formulas">Open the formula sheet</a>.' + (acc.length ? '</p><p class="qacc">Your Quick Play accuracy: ' + acc.join(' · ') : '') + '</p>' +
     (done ? '<div class="qnext"><button class="btn" id="qnext">Next question →</button></div>' : '');
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-qa]'); if (a && QS) { answer(+a.dataset.qa); return; }
-  const g = e.target.closest('[data-qg]'); if (g) { const q = qpLoad(); q.group = g.dataset.qg; qpSave(q); QS.rc = null; if (QS.picked !== null || !QGROUP.find(x => x[0] === q.group)[2].includes(QS.it.sub)) nextQ(); else renderQuick(); return; }
+  const g = e.target.closest('[data-qg],[data-qonly]'); if (g) { const q = qpLoad(); if (g.dataset.qg) { q.group = g.dataset.qg; q.only = ''; } else q.only = g.dataset.qonly; qpSave(q); QS.rc = null; if (QS.picked !== null || !qSubs(q).includes(QS.it.sub)) nextQ(); else renderQuick(); return; }
   if (e.target.closest('#qnext')) nextQ();
   if (e.target.closest('[data-quick]')) go('quick');
   const gt = e.target.closest('[data-goto]'); if (gt) go(gt.dataset.goto);
-  const qg = e.target.closest('[data-qgo]'); if (qg) { const q = qpLoad(); q.group = qg.dataset.qgo; qpSave(q); if (QS) { QS.it = null; QS.rc = null; } go('quick'); }
+  const qg = e.target.closest('[data-qgo]'); if (qg) { const q = qpLoad(); [q.group, q.only = ''] = qg.dataset.qgo.split(':'); qpSave(q); if (QS) { QS.it = null; QS.rc = null; } go('quick'); }
 });
 document.addEventListener('keydown', e => {
   if (cur !== 'quick' || !QS || !QS.it || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -513,7 +558,7 @@ document.addEventListener('keydown', e => {
 });
 function quickCard() {
   const q = qpLoad(), td = q.days[iso(today())] || { n: 0, c: 0 }, st = streak(q);
-  return '<section class="qpcard"><div><h2>Quick Play</h2><p>Got a few minutes? Answer one question at a time, no timer, stop whenever. It mixes vocab, analogies, math and reading, and brings back what you miss.</p>' +
+  return '<section class="qpcard"><div><h2>Quick Play</h2><p>Got a few minutes? Answer one question at a time, no timer, stop whenever. It covers every scored subtest (filter to Verbal, Math, Reading + Science, Judgment or Spatial + Aviation), leans toward the academic ones, and brings back what you miss.</p>' +
     '<div class="qpnums"><div><b>' + st + '</b>day streak</div><div><b>' + td.n + '</b>answered today</div><div><b>' + (td.n ? Math.round(100 * td.c / td.n) + '%' : '–') + '</b>correct today</div></div></div>' +
     '<button class="btn" data-quick="1">' + (td.n ? 'Keep going' : 'Start') + ' →</button></section>';
 }
