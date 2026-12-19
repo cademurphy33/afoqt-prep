@@ -188,6 +188,56 @@ ol.mrev li{margin:10px 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .cd{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
 @media(max-width:820px){.homegrid{grid-template-columns:1fr}}
 @media(max-width:560px){.comps{grid-template-columns:1fr}.comp{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center}.comp small{grid-column:1/-1}ul.words{columns:1}}
+
+/* v6: compact Quick Play bar, toggles, lessons, two-column layout on wide screens */
+.qbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qmini{display:flex;gap:12px;font-size:14px;color:var(--mut);flex:1 1 auto;flex-wrap:wrap}.qmini b{color:var(--ink);font-variant-numeric:tabular-nums}
+.qchip{border:2px solid var(--blue);background:var(--blue2);color:var(--lk);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;min-height:36px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qpanel{border:1px solid var(--line);border-radius:12px;padding:10px 10px 2px;margin-bottom:8px;background:var(--card)}
+.qpanel .chipsel{margin-bottom:8px}
+.qtog{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(14px,3vw)) 12px;padding:0 max(14px,3vw);-webkit-overflow-scrolling:touch}
+.qtog::-webkit-scrollbar{display:none}
+.qtog button{flex:none;border:1.5px solid var(--line);background:var(--bg);color:var(--mut);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;min-height:34px;white-space:nowrap}
+.qtog button[aria-pressed=true]{border-color:var(--blue);color:var(--lk);background:var(--blue2)}
+.qtog button.spd[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#111}
+.qtog #qprev{border-style:dashed;color:var(--ink)}
+.qmiss .btn{white-space:nowrap;flex:none}.qmiss{display:flex;gap:10px;align-items:center;justify-content:space-between;border-left:4px solid var(--bad);background:var(--card);border-radius:8px;padding:6px 10px;margin-bottom:10px;font-size:14px}
+.qo.flash{animation:flash .65s ease}@keyframes flash{0%{transform:scale(1)}30%{transform:scale(1.02);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 35%,transparent)}100%{transform:scale(1)}}
+.lesson{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;font-size:15px}
+.lesson p{margin:6px 0}.lhead{font-weight:800;font-size:14px;color:var(--lk);text-transform:uppercase;letter-spacing:.04em}
+.lesson .btn{margin-top:6px}.lroot{font-size:14px}.rt{display:inline-block;font-weight:800;background:var(--blue2);color:var(--lk);border-radius:6px;padding:0 6px}
+.qbody{display:flex;flex-direction:column}
+.qbody>.qtag{order:0}.qbody>.qfig2{order:1}.qbody>.qstem{order:2}.qbody>.qopts{order:3}.qbody>.qfb{order:4}
+.qbody.istr>.qstem{order:1;margin:0 0 6px}.qbody.istr>.qfig2{order:2}
+.qopts.short{grid-template-columns:repeat(auto-fit,minmax(58px,1fr))}
+.qopts.short .qo{flex-direction:column;gap:2px;padding:6px 4px;min-height:64px;justify-content:center;text-align:center;font-size:18px;font-weight:700}
+.qopts.short .qo .bub{width:24px;height:24px;font-size:12px}
+.qpb{border:0;background:var(--blue2);color:var(--lk);border-radius:6px;width:26px;height:26px;font-size:11px;margin-right:6px;vertical-align:1px}
+body.big .qstem{font-size:23px}body.big .qo{font-size:20px}body.big .qpass,body.big .qfb,body.big .lesson{font-size:18px}
+@media(max-width:600px){
+  .qdials .dial{width:min(140px,36vw)}
+  .qdials{gap:8px;margin:0 0 6px}.qdials figure{font-size:12px}
+  .qopts.pics{gap:6px}.qopts.pics .qo{padding:4px;position:relative;min-height:0}.qopts .plane{max-height:88px}
+  .qopts.pics .qo .bub{position:absolute;top:6px;left:6px;width:26px;height:26px;font-size:13px;background:var(--bg);z-index:1}
+  .qfig .pile{max-height:270px}
+  table.tr{font-size:12px}table.tr th,table.tr td{padding:2px 4px}
+  .qtable{max-height:44vh}
+  .qstem{font-size:18px;margin:2px 0 10px}
+  .qstem .trq{font-size:20px}
+}
+@media(min-width:900px){
+  .qp.wide{max-width:1180px}
+  .qbody.hasfig{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:28px;grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"fig tag" "fig stem" "fig opts" "fig fb" "fig ."}
+  .qbody.hasfig>.qtag{grid-area:tag}.qbody.hasfig>.qstem{grid-area:stem}.qbody.hasfig>.qopts{grid-area:opts}.qbody.hasfig>.qfb{grid-area:fb}
+  .qbody.hasfig>.qfig2{grid-area:fig;position:sticky;top:calc(var(--top) + 10px);align-self:start;max-height:calc(100dvh - var(--top) - 20px);overflow:auto}
+  .qbody.istr{grid-template-columns:auto minmax(0,1fr);column-gap:20px;grid-template-rows:auto;grid-template-areas:"tag tag" "stem opts" "fig fig" "fb fb";align-items:center}
+  .qbody.istr>.qstem{margin:0}.qbody.istr>.qfig2{position:static;max-height:none;margin-top:10px}
+  .qbody.istr .qtable{max-height:calc(100dvh - var(--top) - 230px);margin:0}.qbody.istr table.tr{width:100%}
+  .qbody.hasfig .qfig{margin-top:0}.qbody.hasfig .qfig .pile{max-height:min(520px,calc(100dvh - 160px))}
+  .qbody.hasfig .qdials{flex-direction:column;align-items:center}.qbody.hasfig .qdials .dial{width:min(220px,30vh)}
+  .qbody.ispass .qpass{margin-top:0;max-height:calc(100dvh - var(--top) - 40px);overflow:auto}
+  .qp.wide .qnext .btn{width:min(1180px,100%)}
+}
 @media print{.top,.row,.backtop{display:none}.view{padding-top:0}.fcard{break-inside:avoid}}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
 @media(max-width:560px){.brand span{display:none}.tab{padding:0 10px;font-size:14px}.tab .lg{display:none}}
@@ -214,7 +264,7 @@ ol.mrev li{margin:10px 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
 <main class="view" id="v-report" hidden><div class="wrap" id="rbody"></div></main>
 <main class="view" id="v-review" hidden><div class="qp" id="rvbody"></div></main>
 <main class="view" id="v-formulas" hidden><div class="wrap" id="fbody"></div></main>
-<main class="view" id="v-guide" hidden><div class="wrap guide" id="guidebody"><p><a class="btn sm" href="#formulas" style="display:inline-flex;align-items:center;text-decoration:none">Open the formula sheet →</a></p><h1 id="afoqt-study-guide">AFOQT study guide</h1><p class="mut small">From your AFOQT Study Guide, December 2026. Times and counts are Form T.</p><nav class="toc"><a href="#your-situation-and-open-questions" onclick="event.preventDefault();document.getElementById('your-situation-and-open-questions').scrollIntoView({behavior:'smooth'})">Your situation and open questions</a><a href="#current-test-format" onclick="event.preventDefault();document.getElementById('current-test-format').scrollIntoView({behavior:'smooth'})">Current test format</a><a href="#subtests-in-test-order" onclick="event.preventDefault();document.getElementById('subtests-in-test-order').scrollIntoView({behavior:'smooth'})">Subtests, in test order</a><a href="#composite-map" onclick="event.preventDefault();document.getElementById('composite-map').scrollIntoView({behavior:'smooth'})">Composite map</a><a href="#scoring-strategy" onclick="event.preventDefault();document.getElementById('scoring-strategy').scrollIntoView({behavior:'smooth'})">Scoring strategy</a><a href="#subtest-tactics" onclick="event.preventDefault();document.getElementById('subtest-tactics').scrollIntoView({behavior:'smooth'})">Subtest tactics</a><a href="#12-week-study-plan" onclick="event.preventDefault();document.getElementById('12-week-study-plan').scrollIntoView({behavior:'smooth'})">12-week study plan</a><a href="#sources" onclick="event.preventDefault();document.getElementById('sources').scrollIntoView({behavior:'smooth'})">Sources</a></nav><p>Your goal is 17X (Cyberspace Operations, non-rated), so this guide puts most of your hours into the <b>Academic Aptitude, Verbal and Quantitative</b> composites. Pilot, CSO and ABM only matter if you want a rated backup.</p>
+<main class="view" id="v-guide" hidden><div class="wrap guide" id="guidebody"><div class="row" style="margin-bottom:8px"><a class="btn sm" href="#formulas" style="display:inline-flex;align-items:center;text-decoration:none">Open the formula sheet →</a><span class="small mut">Practice in Quick Play:</span><button class="btn ghost sm" data-qgo="verbal:">Verbal</button><button class="btn ghost sm" data-qgo="math:">Math</button><button class="btn ghost sm" data-qgo="read:">Reading + Science</button><button class="btn ghost sm" data-qgo="sj:">Judgment</button><button class="btn ghost sm" data-qgo="avi:">Spatial + Aviation</button></div><h1 id="afoqt-study-guide">AFOQT study guide</h1><p class="mut small">From your AFOQT Study Guide, December 2026. Times and counts are Form T.</p><nav class="toc"><a href="#your-situation-and-open-questions" onclick="event.preventDefault();document.getElementById('your-situation-and-open-questions').scrollIntoView({behavior:'smooth'})">Your situation and open questions</a><a href="#current-test-format" onclick="event.preventDefault();document.getElementById('current-test-format').scrollIntoView({behavior:'smooth'})">Current test format</a><a href="#subtests-in-test-order" onclick="event.preventDefault();document.getElementById('subtests-in-test-order').scrollIntoView({behavior:'smooth'})">Subtests, in test order</a><a href="#composite-map" onclick="event.preventDefault();document.getElementById('composite-map').scrollIntoView({behavior:'smooth'})">Composite map</a><a href="#scoring-strategy" onclick="event.preventDefault();document.getElementById('scoring-strategy').scrollIntoView({behavior:'smooth'})">Scoring strategy</a><a href="#subtest-tactics" onclick="event.preventDefault();document.getElementById('subtest-tactics').scrollIntoView({behavior:'smooth'})">Subtest tactics</a><a href="#12-week-study-plan" onclick="event.preventDefault();document.getElementById('12-week-study-plan').scrollIntoView({behavior:'smooth'})">12-week study plan</a><a href="#sources" onclick="event.preventDefault();document.getElementById('sources').scrollIntoView({behavior:'smooth'})">Sources</a></nav><p>Your goal is 17X (Cyberspace Operations, non-rated), so this guide puts most of your hours into the <b>Academic Aptitude, Verbal and Quantitative</b> composites. Pilot, CSO and ABM only matter if you want a rated backup.</p>
 <h2 id="your-situation-and-open-questions">Your situation and open questions</h2>
 <ul class=tasks><li><b>Target:</b> 17X Cyberspace Operations. Not pilot.</li><li><b>Test date:</b> not set yet. The plan below assumes a 12-week runway; compress or stretch it once you book.</li><li><b>Attempts:</b> first attempt. You get two (a third needs a waiver), at least 90 days apart, so make this one count and don't book until your midpoint practice scores are near target.</li><li><b>Route:</b> Officer Training School. Your recruiter schedules the test, and the OTS selection board scores your whole packet (degree, GPA, AFOQT, interview, fitness). A strong AFOQT is one of the few parts you can still raise quickly.</li><li><label><input type="checkbox">Ask your recruiter what AFOQT scores recent 17X selects had, and how soon they can get you a test seat.</label></li></ul>
 <h2 id="current-test-format">Current test format</h2>
@@ -359,27 +409,26 @@ function renderHome() {
   '<div class="grid2"><section class="card"><h2>Your scores</h2>' +
   (st.some(x => x.n) ? '' : '<p class="small mut">No runs yet. Every practice set and drill you finish shows up here.</p>') +
   '<div class="scroll"><table class="t"><thead><tr><th>Subtest</th><th class="n">Runs</th><th class="n">Last</th><th class="n">Best timed</th></tr></thead><tbody>' +
-  st.map(x => '<tr><td>' + esc(x.name) + (x.core ? ' <span class="pill core">17X</span>' : '') + (x.avg3 !== null ? '<div class="bar"><i style="width:' + Math.round(x.avg3 * 100) + '%"></i></div>' : '') + '</td><td class="n">' + x.n + '</td><td class="n">' + (x.last ? x.last.c + '/' + x.last.n : '–') + '</td><td class="n">' + (x.best >= 0 ? pct(x.best) : '–') + '</td></tr>').join('') +
+  st.map(x => '<tr><td>' + qpBtn(x.id) + esc(x.name) + (x.core ? ' <span class="pill core">17X</span>' : '') + (x.avg3 !== null ? '<div class="bar"><i style="width:' + Math.round(x.avg3 * 100) + '%"></i></div>' : '') + '</td><td class="n">' + x.n + '</td><td class="n">' + (x.last ? x.last.c + '/' + x.last.n : '–') + '</td><td class="n">' + (x.best >= 0 ? pct(x.best) : '–') + '</td></tr>').join('') +
   '</tbody></table></div><p class="small mut">The green bar is your average over your last three runs. "Best timed" counts timed practice sets and full-length drills only.' + (untried.length ? ' Not tried yet: ' + untried.map(x => x.name).join(', ') + '.' : '') + '</p></section>' +
 
   '<section class="card"><h2>' + (PI.total < 12 ? PI.total + '-week plan' : '12-week plan') + '</h2><p class="small mut" style="margin-top:0">Tick a week off when you hit its checkpoint.</p><div class="weeks">' +
   PI.phases.map((pi, i) => { const p = PLAN[pi], n = pi + 1, done = !!s.weeks[n]; return '<label class="wkrow' + (i === PI.i && !before ? ' cur' : '') + (done ? ' done' : '') + '"><input type="checkbox" data-wk="' + n + '"' + (done ? ' checked' : '') + '><b class="num">' + (i + 1) + '</b><span class="wtxt"><strong>' + esc(p.focus) + '</strong><p>' + esc(p.check) + '</p></span></label>'; }).join('') +
   '</div></section></div>' +
 
-  '<section class="card tools"><h2>Back up or move your progress</h2><p class="small mut" style="margin-top:0">Scores are saved only in this browser on this device. To move them to another device, save a backup file here and load it there.</p>' +
-  '<div class="row"><button class="btn ghost sm" id="exp">Save backup file</button><label class="btn ghost sm" style="display:inline-flex;align-items:center">Load backup file<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="btn ghost sm" id="reset">Clear all progress</button></div><p class="small" id="toolmsg" aria-live="polite"></p></section>';
+  syncCard();
 }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-launch]'); if (b) { const [a, id, m] = b.dataset.launch.split('|'); launch(a, id, m); return; }
   if (e.target.id === 'exp') {
-    const data = { app: 'afoqt-prep', saved: new Date().toISOString(), shell: LS.get(K_SHELL, {}), practice: LS.get(K_PRACT, {}), drills: LS.get(K_DRILL, {}), quick: LS.get(K_QP, {}), skill: LS.get(K_SKILL, {}), vocab: LS.get(K_SRS, {}), mock: LS.get(K_MOCK, {}) };
+    const data = { app: 'afoqt-prep', saved: new Date().toISOString(), shell: LS.get(K_SHELL, {}), practice: LS.get(K_PRACT, {}), drills: LS.get(K_DRILL, {}), quick: LS.get(K_QP, {}), skill: LS.get(K_SKILL, {}), vocab: LS.get(K_SRS, {}), mock: LS.get(K_MOCK, {}), prefs: LS.get(K_PREF, {}) };
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
     a.download = 'afoqt-progress-' + iso(new Date()) + '.json'; document.body.appendChild(a); a.click(); a.remove();
     $('#toolmsg').textContent = 'Backup saved to your downloads.';
   }
   if (e.target.id === 'reset') {
-    if (e.target.dataset.sure) { try { [K_SHELL, K_PRACT, K_DRILL, K_QP, K_SKILL, K_SRS, K_MOCK].forEach(k => localStorage.removeItem(k)); } catch (err) {} RV = null; MS = null; reloadApps(); renderHome(); }
+    if (e.target.dataset.sure) { try { [K_SHELL, K_PRACT, K_DRILL, K_QP, K_SKILL, K_SRS, K_MOCK].forEach(k => localStorage.removeItem(k)); } catch (err) {} RV = null; MS = null; reloadApps(); renderHome(); syncNow('push'); }
     else { e.target.dataset.sure = 1; e.target.textContent = 'Tap again to erase everything'; }
   }
 });
@@ -390,7 +439,7 @@ document.addEventListener('change', e => {
   if (t.id === 'dtest') { s.test = t.value || undefined; applyTestDate(s); LS.set(K_SHELL, s); renderHome(); }
   if (t.dataset.task) { s.tasks[t.dataset.task] = t.checked; LS.set(K_SHELL, s); }
   if (t.id === 'imp' && t.files[0]) {
-    t.files[0].text().then(txt => { const d = JSON.parse(txt); if (d.app !== 'afoqt-prep') throw 0; LS.set(K_SHELL, d.shell || {}); LS.set(K_PRACT, d.practice || {}); LS.set(K_DRILL, d.drills || {}); LS.set(K_QP, d.quick || {}); LS.set(K_SKILL, d.skill || {}); LS.set(K_SRS, d.vocab || {}); LS.set(K_MOCK, d.mock || {}); QS = null; RV = null; MS = null; reloadApps(); renderHome(); $('#toolmsg').textContent = 'Backup loaded.'; })
+    t.files[0].text().then(txt => { const d = JSON.parse(txt); if (d.app !== 'afoqt-prep') throw 0; LS.set(K_SHELL, d.shell || {}); LS.set(K_PRACT, d.practice || {}); LS.set(K_DRILL, d.drills || {}); LS.set(K_QP, d.quick || {}); LS.set(K_SKILL, d.skill || {}); LS.set(K_SRS, d.vocab || {}); LS.set(K_MOCK, d.mock || {}); if (d.prefs) LS.set(K_PREF, d.prefs); syncNow(); QS = null; RV = null; MS = null; reloadApps(); renderHome(); $('#toolmsg').textContent = 'Backup loaded.'; })
       .catch(() => { $('#toolmsg').textContent = 'That file is not an AFOQT Prep backup.'; });
   }
 });
@@ -992,7 +1041,7 @@ function nextItem() {
   return poolEntryItem(sub, e);
 }
 function answer(i) {
-  const it = QS.it; if (QS.picked !== null || i >= it.ch.length) return;
+  const it = QS.it; if (QS.showPrev || QS.picked !== null || i >= it.ch.length) return;
   QS.picked = i; const ok = i === it.a, q = qpLoad(), d = iso(today());
   QS.secs = (Date.now() - (QS.shown || Date.now())) / 1000; skRecord(it, ok, QS.secs, !!q.speed);
   if (q.speed) { QS.pn = (QS.pn || 0) + 1; if (QS.secs <= PACE[it.sub]) QS.po = (QS.po || 0) + 1; }
@@ -1002,11 +1051,15 @@ function answer(i) {
   if (!it.key.startsWith('gen')) { const r = q.items[it.key] = q.items[it.key] || { n: 0, c: 0 }; r.n++; if (ok) r.c++; r.w = !ok; q.recent = q.recent.concat(it.key).slice(-25); }
   if (!ok && !it.noq) { const keep = { ...it }; delete keep.again; q.queue = q.queue.filter(x => x.it.key !== it.key || it.key.startsWith('gen')).concat({ due: q.total + 4 + Math.floor(Math.random() * 4), it: keep }).slice(-40); }
   qpSave(q); QS.n++; if (ok) QS.c++;
+  QS.prev = { it, picked: i }; QS.missNote = null;
+  const P = prefs();
+  if (P.auto === 'all' && !ok) { QS.missNote = { it, picked: i }; nextQ(); return; }
+  if (P.auto !== 'off' && ok) { renderQuick(); const b = $('.qo.ok'); if (b) b.classList.add('flash'); clearTimeout(QS.autoT); QS.autoT = setTimeout(() => { if (QS.it === it && cur === 'quick' && !QS.showPrev) nextQ(); }, 650); return; }
   renderQuick();
   if (it.cell) { const td = $('.qtable td[data-c="' + it.cell + '"]'); if (td) { td.classList.add('hit'); td.scrollIntoView({ block: 'center', inline: 'center' }); } }
   const fb = $('.qfb'); if (fb) fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
-function nextQ() { QS.it = nextItem(); QS.picked = null; QS.shown = Date.now(); renderQuick(); scrollTo({ top: 0 }); }
+function nextQ() { clearTimeout(QS.autoT); QS.showPrev = false; QS.it = nextItem(); QS.picked = null; QS.shown = Date.now(); renderQuick(); scrollTo({ top: 0 }); }
 function startQuick() {
   if (!POOL) {
     $('#qp').innerHTML = '<p class="mut" style="padding:30px 0">Loading questions…</p>';
@@ -1017,27 +1070,18 @@ function startQuick() {
   QS = QS || { n: 0, c: 0, picked: null }; if (!QS.it) nextQ(); else renderQuick();
 }
 function renderQuick() {
-  const q = qpLoad(), it = QS.it, td = q.days[iso(today())] || { n: 0, c: 0 }, done = QS.picked !== null;
-  const gsubs = QGROUP.find(g => g[0] === q.group)[2], only = gsubs.includes(q.only) ? q.only : '';
-  const L = 'ABCDE';
-  const opt = (c, i) => { const cls = done ? (i === it.a ? ' ok' : i === QS.picked ? ' bad' : '') : ''; return '<button class="qo' + cls + '" data-qa="' + i + '"' + (done ? ' disabled' : '') + '><span class="bub">' + L[i] + '</span><span>' + c + '</span></button>'; };
+  const q = qpLoad(), showPrev = !!(QS.showPrev && QS.prev);
+  const it = showPrev ? QS.prev.it : QS.it, picked = showPrev ? QS.prev.picked : QS.picked, done = picked !== null;
   const acc = Object.keys(QSUB).filter(k => q.sub[k] && q.sub[k].n).map(k => QSUB[k][0] + ' ' + Math.round(100 * q.sub[k].c / q.sub[k].n) + '% (' + q.sub[k].n + ')');
-  $('#qp').innerHTML =
-    '<div class="qstat"><div><b>' + streak(q) + '</b><span>day streak</span></div><div><b>' + td.n + '</b><span>answered today</span></div><div><b>' + (QS.n ? QS.c + '/' + QS.n : '–') + '</b><span>this session</span></div>' + (q.speed ? '<div><b>' + (QS.pn ? QS.po + '/' + QS.pn : '–') + '</b><span>on pace</span></div>' : '') + '</div>' +
-    (q.focus ? '<div class="qfocus"><span><b>Focus:</b> ' + esc(q.focus.type) + ' · ' + SUBNAME[q.focus.sub] + (q.focus.n ? ' · ' + q.focus.c + '/' + q.focus.n + ' so far' : '') + '</span><button class="btn sm" id="qfocusoff">Back to mixed</button></div>' :
-    '<div class="chipsel" role="group" aria-label="What to practice">' + QGROUP.map(g => '<button data-qg="' + g[0] + '" aria-pressed="' + (q.group === g[0]) + '">' + g[1] + '</button>').join('') + '<button class="spd" id="qspeed" aria-pressed="' + !!q.speed + '">⏱ Speed mode</button></div>') +
-    (q.focus ? '<div class="chipsel"><button class="spd" id="qspeed" aria-pressed="' + !!q.speed + '">⏱ Speed mode</button></div>' : '') +
-    (!q.focus && gsubs.length > 1 && q.group !== 'mix' ? '<div class="chipsel subsel" role="group" aria-label="Narrow to one subtest"><button data-qonly="" aria-pressed="' + !only + '">Mixed</button>' + gsubs.map(k => '<button data-qonly="' + k + '" aria-pressed="' + (only === k) + '">' + QSUB[k][2] + '</button>').join('') + '</div>' : '') +
-    (q.speed && !done ? paceBar(it) : '') +
-    '<p class="qtag">' + QSUB[it.sub][0] + (['ar', 'mk', 'va', 'rc', 'ps', 'ai'].includes(it.sub) ? ' · <span style="text-transform:none;letter-spacing:0;font-weight:600">' + esc(itemType(it)) + '</span>' : '') + (it.pt ? ' · question ' + it.pn + ' of ' + it.pt + ' on this passage' : '') + (it.again ? '<span class="again">Missed earlier, try again</span>' : '') + '</p>' +
-    (it.pass ? '<details class="qpass"' + (done && it.pn > 1 ? '' : ' open') + '><summary>' + esc(it.ptitle) + ' (tap to show or hide)</summary><p>' + it.pass + '</p></details>' : '') +
-    (it.top || '') + (it.table ? '<div class="qtable">' + it.table + '</div>' : '') +
-    '<div class="qstem">' + (it.sub === 'wk' ? '<div class="mut" style="font-size:15px;font-weight:500">' + QSUB.wk[1] + ':</div>' : '') + it.q + '</div>' +
-    '<div class="qopts' + (it.pics ? ' pics' : '') + '">' + it.ch.map(opt).join('') + '</div>' +
-    (done ? '<div class="qfb' + (QS.picked === it.a ? '' : ' wrong') + '"><b>' + (QS.picked === it.a ? 'Correct.' : 'Answer: ' + L[it.a] + '.' + (it.noq ? '' : ' It will come back in a few questions.')) + '</b>' + (q.speed ? paceNote(QS.secs, it.sub) : '') + explainHtml(it) + '</div>' : '') +
-    '<p class="qhint">' + (q.speed ? 'Speed mode: the bar shows real test pace for this subtest. It never cuts you off; it just shows whether you\'d finish in time.' : 'No timer and nothing to finish.') + ' Stop whenever you like; your streak and stats save after every answer. <a href="#formulas">Open the formula sheet</a>.' + (acc.length ? '</p><p class="qacc">Your Quick Play accuracy: ' + acc.join(' · ') : '') + '</p>' +
-    (done ? '<div class="qnext"><button class="btn" id="qnext">Next question →</button></div>' : '');
-  if (q.speed && !done) paceStart();
+  const mn = QS.missNote, L = 'ABCDE';
+  $('#qp').classList.toggle('wide', !!(it.top || it.table || it.pass));
+  $('#qp').innerHTML = qControls(q) +
+    (mn && !showPrev && QS.picked === null ? '<div class="qmiss"><span>✗ Missed the last one. Answer: <b>' + L[mn.it.a] + '</b> (' + esc(strip(mn.it.ch[mn.it.a]).slice(0, 60)) + ')</span><button class="btn ghost sm" id="qmissed">See why</button></div>' : '') +
+    (q.speed && !done && !showPrev ? paceBar(it) : '') +
+    qItemHtml(it, picked, q, showPrev) +
+    '<p class="qhint">' + (q.speed ? 'Speed mode: the bar shows real test pace for this subtest. It never cuts you off; it just shows whether you\'d finish in time.' : 'No timer and nothing to finish.') + ' Stop whenever you like; your streak and stats save after every answer.' + (innerWidth >= 900 ? ' Keys: 1–5 or A–E to answer, Enter for next.' : '') + ' <a href="#formulas">Formula sheet</a>.' + (acc.length ? '</p><p class="qacc">Your Quick Play accuracy: ' + acc.join(' · ') : '') + '</p>' +
+    (showPrev ? '<div class="qnext"><button class="btn" id="qback">Back to the current question →</button></div>' : done ? '<div class="qnext"><button class="btn" id="qnext">Next question →</button></div>' : '');
+  if (q.speed && !done && !showPrev) paceStart();
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-qa]'); if (a && QS) { answer(+a.dataset.qa); return; }
@@ -1045,12 +1089,13 @@ document.addEventListener('click', e => {
   if (e.target.closest('#qnext')) nextQ();
   if (e.target.closest('[data-quick]')) go('quick');
   const gt = e.target.closest('[data-goto]'); if (gt) go(gt.dataset.goto);
-  const qg = e.target.closest('[data-qgo]'); if (qg) { const q = qpLoad(); [q.group, q.only = ''] = qg.dataset.qgo.split(':'); qpSave(q); if (QS) { QS.it = null; QS.rc = null; } go('quick'); }
+  const qg = e.target.closest('[data-qgo]'); if (qg) { const q = qpLoad(); [q.group, q.only = ''] = qg.dataset.qgo.split(':'); q.focus = null; qpSave(q); if (QS) { QS.it = null; QS.rc = null; } go('quick'); }
 });
 document.addEventListener('keydown', e => {
-  if (cur !== 'quick' || !QS || !QS.it || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (cur !== 'quick' || !QS || !QS.it || e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase(); let i = '12345'.indexOf(k); if (i < 0) i = 'abcde'.indexOf(k);
   if (k.length === 1 && i >= 0 && QS.picked === null) { e.preventDefault(); answer(i); }
+  else if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && QS.showPrev) { e.preventDefault(); QS.showPrev = false; renderQuick(); }
   else if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && QS.picked !== null) { e.preventDefault(); nextQ(); }
 });
 function quickCard() {
@@ -1186,7 +1231,7 @@ const niceDate = s => { const d = parse(s), n = Math.round((d - today()) / DAY);
 function vocabCard() {
   const r = srsLoad(), due = srsDue(r).length, all = Object.keys(r.c).length, nx = srsNext(r);
   return '<section class="card mini"><h2>Vocab review</h2>' + (due ? '<p class="big"><b>' + due + '</b> word' + (due > 1 ? 's' : '') + ' due today</p>' : '<p class="small">' + (all ? 'All caught up.' + (nx ? ' Next review ' + niceDate(nx) + '.' : '') : 'Words and analogies you miss land here and come back on a schedule: 1, 2, 4, 7, 15 and 30 days.') + '</p>') +
-    '<p class="small mut">' + all + ' in rotation · ' + r.mastered + ' mastered</p>' + (due ? '<button class="btn sm" data-goto="review">Review ' + due + ' →</button>' : '') + '</section>';
+    '<p class="small mut">' + all + ' in rotation · ' + r.mastered + ' mastered</p>' + '<div class="row">' + (due ? '<button class="btn sm" data-goto="review">Review ' + due + ' →</button>' : '') + '<button class="btn ghost sm" data-qgo="verbal:wk">Vocab Quick Play</button></div></section>';
 }
 
 /* ---------- shared item rendering ---------- */
@@ -1224,6 +1269,7 @@ function focusItem(q) {
   const f = q.focus, sub = f.sub;
   if ((sub === 'ar' || sub === 'mk') && XGEN[sub].some(x => x.type === f.type)) return xgenItem(sub, f.type);
   if (sub === 'tr' || sub === 'ic' || sub === 'bc') return genItem(sub);
+  if (sub === 'f') return formulaItem(q);
   if (sub === 'rc') {
     const all = POOL.rc.flatMap(P => P.qs.map((x, i) => ({ P, i, x }))).filter(o => itemType({ sub: 'rc', q: o.x.q }) === f.type);
     if (!all.length) return null;
@@ -1288,6 +1334,7 @@ function rvAnswer(i) {
   skRecord(RV.it, ok, (Date.now() - RV.shown) / 1000, false);
   if (!ok && !RV.retry) RV.again.push(RV.it.key);
   renderReview();
+  if (ok && prefs().auto !== 'off') { const it = RV.it; setTimeout(() => { if (RV && RV.it === it && cur === 'review') rvNext(); }, 650); }
 }
 function renderReview() {
   const r = srsLoad();
@@ -1302,7 +1349,7 @@ function renderReview() {
   $('#rvbody').innerHTML = '<div class="qstat"><div><b>' + (RV.n ? RV.c + '/' + RV.n : '–') + '</b><span>right today</span></div><div><b>' + (left + 1) + '</b><span>left</span></div><div><b>' + r.mastered + '</b><span>mastered</span></div></div>' +
     '<p class="qtag">' + SUBNAME[it.sub] + ' · vocab review' + (RV.retry ? '<span class="again">Second look</span>' : '') + '</p>' + itemTop(it, true) +
     '<div class="qopts">' + it.ch.map(opt).join('') + '</div>' +
-    (done ? '<div class="qfb' + (RV.picked === it.a ? '' : ' wrong') + '"><b>' + (RV.picked === it.a ? 'Correct.' : 'Answer: ' + L5[it.a] + '.') + '</b> ' + it.ex + (RV.retry ? '' : '<p class="small mut" style="margin:6px 0 0">' + (RV.picked === it.a ? (c ? 'Next review ' + niceDate(c.d) + '.' : 'Mastered. It leaves the rotation.') : 'Back tomorrow, and once more at the end of today’s review.') + '</p>') + '</div><div class="qnext"><button class="btn" id="rvnext">Next →</button></div>' : '');
+    (done ? '<div class="qfb' + (RV.picked === it.a ? '' : ' wrong') + '"><b>' + (RV.picked === it.a ? 'Correct.' : 'Answer: ' + L5[it.a] + '.') + '</b> ' + it.ex + (RV.picked !== it.a && prefs().lessons ? lessonHtml(it, RV.picked) : '') + (RV.retry ? '' : '<p class="small mut" style="margin:6px 0 0">' + (RV.picked === it.a ? (c ? 'Next review ' + niceDate(c.d) + '.' : 'Mastered. It leaves the rotation.') : 'Back tomorrow, and once more at the end of today’s review.') + '</p>') + '</div><div class="qnext"><button class="btn" id="rvnext">Next →</button></div>' : '');
 }
 
 /* ---------- speed mode ---------- */
@@ -1506,6 +1553,360 @@ function planInfo(s) {
   const raw = Math.floor((t - start) / (7 * DAY)), before = raw < 0, i = Math.min(phases.length - 1, Math.max(0, raw));
   return { phases, i, before, start, phase: phases[i], total: phases.length };
 }
+
+/* ================= v6: mini-lessons shown after a miss ================= */
+// Each lesson: [the idea, how to get the next one right, the trap to watch for]
+const LESSON = {
+  /* Verbal Analogies */
+  'Synonyms': ['Both pairs are words that mean about the same thing.', 'Say "A means the same as B," then find the choice that makes "C means the same as ___" true.', 'A choice that is only related (same topic) but not a near-match in meaning.'],
+  'Antonyms and opposites': ['Each pair is opposites, or one thing undoes the other.', 'Say "A is the opposite of B." Find the exact opposite of C, not just something different.', 'A synonym of C hiding among the choices. Check the direction: opposite, not same.'],
+  'Degree and intensity': ['The second word is a stronger (or weaker) form of the first: warm → hot, drizzle → downpour.', 'Ask "is B a more extreme A?" Then pick the more extreme form of C, at the same strength jump.', 'Choices that are the same strength as C, or that flip the direction (stronger vs weaker).'],
+  'Units and measures': ['One word is the unit used to measure the other: weight → pound, distance → mile.', 'Say "A is measured in B." Find what C is measured in.', 'A unit from the wrong quantity, such as a distance unit for time.'],
+  'Tools and instruments': ['One word is the tool, the other is what it does or measures: thermometer → temperature.', 'Say "A is used to B." Make the same sentence with C.', 'Something the tool works on (the object) instead of its job (the action), or the reverse.'],
+  'Lack and excess': ['One word means having none or too much of the other: drought → water, glut → supply.', 'Say "A is a lack (or excess) of B." Find what C is a lack (or excess) of.', 'Confusing lack with excess. Check which way the first pair goes.'],
+  'Young and mature forms': ['The first grows into the second: cub → bear, sapling → tree.', 'Say "A grows into B." Find what C grows into.', 'A different animal or plant in the same family, or the home or food of C.'],
+  'Part and whole': ['One is a piece of the other: page → book, wing → bird.', 'Say "A is part of B." Find the whole that C belongs to. Keep the same order (part → whole or whole → part).', 'Choices that are another part of the same whole instead of the whole itself.'],
+  'People and roles': ['A person and what they do, use or work on: pilot → aircraft, surgeon → scalpel.', 'Say "a A works with/does B." Use the same verb with C.', 'A different job in the same field, or the place they work when the pair needs the action.'],
+  'Groups and places': ['A member and its group, or a thing and where it is kept: wolf → pack, bee → hive.', 'Say "A lives in / belongs to B." Find the matching group or place for C.', 'Mixing "group" and "home" (pride vs den). Match the exact relationship.'],
+  'Traits and descriptions': ['The second word describes a typical quality of the first: lemon → sour, desert → dry.', 'Say "A is typically B." Find C\'s typical quality.', 'A quality C can have, but not its defining one.'],
+  'Function and purpose': ['One word is what the other is for: key → unlock, lens → focus.', 'Make one exact sentence for the first pair ("a key is used to unlock"), then plug C into the same sentence.', 'A loose association. If your sentence needs to change to fit, the choice is wrong.'],
+  /* Reading Comprehension */
+  'Main idea': ['The main idea covers the whole passage, not just one paragraph or example.', 'Before looking at choices, sum up the passage in one sentence. Pick the choice that matches it, and is neither too narrow nor too broad.', 'A true detail from the passage that is too small to be the main idea.'],
+  'Words in context': ['The meaning the word has in this sentence, which is often not its most common meaning.', 'Cover the word, reread the sentence, and put in your own word. Pick the choice closest to yours.', 'The everyday meaning of the word that doesn\'t fit this sentence.'],
+  'Author’s purpose and tone': ['Why the author wrote this part, and how they feel about the subject.', 'Ask "what would be lost if this sentence were cut?" For tone, look for loaded words (praise, worry, criticism).', 'Extreme tones (furious, ecstatic). Test passages are usually measured: informative, cautious, mildly critical.'],
+  'Inference': ['Something the passage doesn\'t say outright but strongly supports.', 'Find the line that backs up the choice. The right inference is a small, safe step from the text.', 'Choices that go too far, add outside facts, or use words like "always" and "never".'],
+  'Stated details': ['The answer is written in the passage, usually in different words.', 'Find the exact sentence before answering. Match meaning, not matching words.', 'A choice that copies words from the passage but changes the meaning.'],
+  /* Physical Science */
+  'Electricity': ['Ohm\'s law: V = I × R. Power: P = V × I. Series resistors add; parallel ones give a smaller total.', 'Write the formula, put in the two numbers you have, solve for the third.', 'Mixing up current (amps) and voltage (volts).'],
+  'Force, motion and energy': ['F = m × a. Weight = m × g. Momentum = m × v. Kinetic energy = ½mv². Work = force × distance.', 'Identify which quantity is asked, pick the one formula that contains it, then plug in.', 'Mass vs weight: mass stays the same everywhere; weight changes with gravity.'],
+  'Chemistry': ['Atoms: protons set the element, electrons set the charge. pH below 7 is acid, above 7 is base.', 'Recall the definition first, then match it. Element symbols often come from Latin (Fe = iron, Na = sodium, K = potassium).', 'Choices that swap similar terms (atom vs molecule, element vs compound).'],
+  'Heat and states of matter': ['Heat flows from hot to cold by conduction (touch), convection (moving fluid) or radiation (waves).', 'Name the transfer type or phase change, then pick. Phase changes happen at a constant temperature.', 'Thinking temperature rises during melting or boiling. It stays flat until the change finishes.'],
+  'Waves, light and sound': ['Wave speed = frequency × wavelength. Sound needs a medium; light does not. Refraction bends light between materials.', 'Decide whether it\'s about speed, pitch (frequency) or loudness (amplitude), then answer.', 'Mixing up frequency (pitch) and amplitude (loudness).'],
+  'Earth and space': ['Seasons come from Earth\'s 23.5° tilt, not its distance from the Sun.', 'Picture the Sun-Earth-Moon setup, then answer.', 'The distance-to-the-Sun explanation for seasons.'],
+  'General science': ['Use the basic definition and elimination.', 'Rule out choices that break a basic law (energy from nothing, heavier objects falling faster in a vacuum).', 'Everyday intuition that the physics disagrees with.'],
+  /* Aviation Information */
+  'Helicopters': ['Collective changes the pitch of all main rotor blades (up/down). Cyclic tilts the rotor disc (direction). Pedals control the tail rotor (yaw).', 'Link each control to the axis it moves before reading the choices.', 'Swapping collective and cyclic.'],
+  'Airports and lighting': ['Runway numbers are the magnetic heading ÷ 10 (runway 27 points about 270°, west). Taxiway edges are blue, runway edges white. A rotating beacon flashes white and green for a civil airport.', 'Picture the airport from the cockpit, then match the color or number.', 'Mixing up taxiway (blue) and runway (white) lights.'],
+  'Instruments': ['The pitot-static system drives airspeed, altimeter and vertical speed. On the airspeed indicator, the green arc is normal operating range, the white arc is the flap range and the red line is never-exceed.', 'Name the instrument and what drives it, then answer.', 'Confusing the white (flap) arc with the green (normal) arc.'],
+  'Controls and axes': ['Ailerons → roll (longitudinal axis). Elevator → pitch (lateral axis). Rudder → yaw (vertical axis).', 'Say the control, the axis, the motion. Stick or yoke side to side = ailerons; forward/back = elevator; pedals = rudder.', 'Mixing pitch (nose up/down) with yaw (nose left/right).'],
+  'Aerodynamics and performance': ['Four forces: lift, weight, thrust, drag. Raising the angle of attack adds lift until the wing stalls (about 15–18°). Hot, high, humid air lowers performance.', 'Ask which force or condition changes, then follow the effect.', 'Thinking a stall depends on airspeed alone. It depends on angle of attack.'],
+  /* Situational Judgment */
+  'Most effective action': ['The best action fixes the problem directly, at the lowest level, while respecting the chain of command and treating people well.', 'Rank the choices: act yourself and talk to the person first, then go up the chain if needed. Avoid doing nothing and avoid jumping straight to the top.', 'Choices that sound tough (punish, report right away) or that avoid the problem.'],
+  'Least effective action': ['The worst action ignores the problem, breaks integrity or rules, or makes the situation worse for the team.', 'Look for the choice that is dishonest, passive or hurts trust. That one is least effective.', 'Picking an action that is merely slow. "Slow but fair" beats "fast but unethical".'],
+  /* Formula recall */
+  'Formula recall': ['Formulas must be memorized: the test gives no formula sheet.', 'Say the formula out loud, then write it once on paper. Check it on the formula sheet tonight.', 'Look-alike formulas: circumference (2πr) vs area (πr²), triangle (½bh) vs rectangle (bh).']
+};
+// Arithmetic and Math Knowledge: how to set it up (the shortcut already shows separately)
+const MATH_HOW = {
+  'Percent of a number': ['Percent means "out of 100", and "of" means multiply.', 'Turn the percent into a decimal, then multiply: 35% of 80 = 0.35 × 80 = 28.', 'Taking the percent of the wrong number. Check what the percent is "of".'],
+  'Percent change': ['Percent change = (new − old) ÷ old × 100.', 'Always divide by the ORIGINAL value, then multiply by 100.', 'Dividing by the new value. A rise then a fall of the same percent doesn\'t return to the start.'],
+  'Simple interest': ['I = P × r × t (principal × yearly rate as a decimal × years).', 'Convert months to years (6 months = 0.5). Add the interest to P only if it asks for the total.', 'Giving the interest when the question asks for the total amount, or the reverse.'],
+  'Mixtures': ['Amount of pure stuff = concentration × volume. Pure amounts add up; percents don\'t.', 'Make a small table: volume, percent, pure amount for each part and for the mix.', 'Averaging the percents when the volumes are different.'],
+  'Averages': ['Average = total ÷ count, so total = average × count.', 'Turn every average into a total, do the math with totals, then divide at the end.', 'Averaging two averages that come from groups of different sizes.'],
+  'Ratios': ['A ratio splits a total into parts: 3:2 means 5 parts in all.', 'Total ÷ sum of parts = one part. Multiply by the part you need.', 'Using the ratio numbers as the actual amounts.'],
+  'Probability': ['Probability = favorable outcomes ÷ total outcomes. "And" multiplies; "or" (no overlap) adds.', 'Count the total first, then the favorable ones. For two draws without replacement, reduce the total by one.', 'Forgetting that the total shrinks after a draw.'],
+  'Wages and overtime': ['Overtime is usually 1.5 × the hourly rate for hours over 40.', 'Regular pay + overtime pay, worked separately, then add.', 'Paying overtime on all the hours, not just the extra ones.'],
+  'Two movers': ['Moving toward each other or apart, speeds add. Same direction, subtract.', 'Find the combined (or difference) speed, then time = distance ÷ that speed.', 'Using one mover\'s speed alone.'],
+  'Work rates': ['Rate = 1 job ÷ time. Rates add when people work together.', 'Two workers: time together = (a × b) ÷ (a + b).', 'Averaging the times. Together is always faster than the faster worker alone.'],
+  'Distance, rate, time': ['D = R × T. Cover the one you need: R = D ÷ T, T = D ÷ R.', 'Make the units match first: minutes ÷ 60 = hours.', 'Mixing minutes and hours.'],
+  'Map scale': ['Real distance = map distance × scale.', 'Write the scale as a ratio (1 in : 20 mi), then multiply.', 'Dividing instead of multiplying.'],
+  'Consecutive integers': ['Consecutive numbers are n, n+1, n+2; consecutive evens or odds are n, n+2, n+4.', 'The middle number = sum ÷ how many numbers.', 'Using +1 steps for consecutive even or odd numbers.'],
+  'Age problems': ['Everyone ages the same number of years.', 'Plug in the answer choices: check each one against both conditions.', 'Forgetting to add years to BOTH people.'],
+  'Elapsed time': ['Count hours, then minutes, carrying 60 minutes into an hour.', 'Count up to the next full hour, then the remaining hours, then the leftover minutes.', 'Treating time like decimals (1:50 + 0:20 is 2:10, not 1:70).'],
+  'Area word problems': ['Area = covering (square units). Perimeter = edging (straight units).', 'Decide area vs perimeter from the wording, then check the units match the answer.', 'Feet vs yards: 1 square yard = 9 square feet.'],
+  'Proportions': ['Two equal ratios: a/b = c/d, so a × d = b × c.', 'Line up matching units on top and bottom, then cross-multiply.', 'Flipping one ratio upside down.'],
+  'Mixed word problems': ['Translate words into math: "of" = ×, "is" = =, "more than" = +.', 'Write the equation in words first, then fill in the numbers. Estimate to rule out silly choices.', 'Answering a different question than the one asked (the total vs one part).'],
+  'Linear equations': ['Undo operations in reverse order, doing the same thing to both sides.', 'Move the x terms to one side and the numbers to the other, then divide. Or plug in the choices.', 'Sign errors when moving a term across the equals sign.'],
+  'Exponent rules': ['Same base: multiply → add exponents; divide → subtract; power of a power → multiply. x⁰ = 1, x⁻ⁿ = 1/xⁿ.', 'Rewrite everything with the same base first.', 'Multiplying exponents when they should be added.'],
+  'Radicals': ['√(a × b) = √a × √b. Only like radicals add (2√3 + 5√3 = 7√3).', 'Pull out the largest perfect square: √72 = √36 × √2 = 6√2.', 'Adding unlike radicals: √2 + √3 is NOT √5.'],
+  'Factoring quadratics': ['x² + bx + c = (x + m)(x + n) where m × n = c and m + n = b.', 'List the factor pairs of c and find the pair that adds to b. Roots are −m and −n.', 'Forgetting to flip the signs when going from factors to solutions.'],
+  'Circles': ['Area = πr². Circumference = 2πr = πd.', 'Halve the diameter to get the radius before squaring.', 'Using the diameter in πr².'],
+  'Pythagorean theorem': ['a² + b² = c², where c is the longest side (the hypotenuse).', 'Check for 3-4-5, 5-12-13, 8-15-17 and their multiples first.', 'Adding the legs instead of squaring, or treating a leg as the hypotenuse.'],
+  'Triangle angles': ['The three angles of a triangle add to 180°.', 'With a ratio like 2:3:4, 180 ÷ 9 = 20 per part, then multiply.', 'Using 360° (that\'s for four-sided shapes).'],
+  'Polygons': ['Sum of interior angles = (n − 2) × 180. Regular polygon: divide by n for one angle.', 'Count the sides, subtract 2, multiply by 180.', 'Forgetting to divide by n when it asks for ONE angle.'],
+  'Scientific notation': ['A number from 1 to 10 times a power of 10.', 'Count how many places the decimal moves. Left makes the exponent bigger, right makes it smaller.', 'Moving the decimal the wrong way.'],
+  'Absolute value': ['|x| is the distance from zero, so it is never negative.', 'Work out what\'s inside first, then drop the sign. |x − 3| = 5 has two answers.', 'Dropping the negative signs before doing the inside math.'],
+  'Inequalities': ['Solve like an equation, but flip the sign when multiplying or dividing by a negative.', 'Solve, then test one number from your answer in the original.', 'Forgetting to flip the sign.'],
+  'Volume and surface area': ['Volume = base area × height (box: l × w × h; cylinder: πr²h). Surface area = add up all the faces.', 'Find the base area first, then multiply by the height.', 'Mixing up volume (cubic units) and surface area (square units).'],
+  'Multiplying binomials': ['FOIL: First, Outer, Inner, Last, then combine like terms.', '(x + a)(x + b) = x² + (a + b)x + ab.', 'Missing the middle term, as in (x + 3)² ≠ x² + 9.'],
+  'Mean, median, mode': ['Mean = average. Median = middle once sorted. Mode = most common.', 'Always sort before taking the median; an even count means averaging the middle two.', 'Taking the "middle" of an unsorted list.'],
+  'Distance and midpoint': ['Midpoint = average of the x\'s and of the y\'s. Distance = √((Δx)² + (Δy)²).', 'Find the gaps in x and y, then use Pythagoras.', 'Subtracting coordinates for the midpoint instead of averaging them.'],
+  'Systems of equations': ['Two equations, two unknowns: remove one letter and solve for the other.', 'Add or subtract the equations so one letter cancels, or plug in the choices.', 'Solving for x when the question asks for y (or x + y).'],
+  'Evaluating expressions': ['Substitute, then follow the order of operations (PEMDAS).', 'Put substituted negatives in parentheses: if x = −3, x² = (−3)² = 9.', 'Writing −3² (which is −9) when you meant (−3)².'],
+  'Fraction operations': ['Add/subtract: common denominator. Multiply: straight across. Divide: keep, change, flip.', 'Simplify before you multiply to keep the numbers small.', 'Adding denominators together.'],
+  'Counting choices': ['Order matters → multiply down (n × (n−1) × …). Order doesn\'t matter → divide by the ways to arrange the picks.', 'Pairs from n people: n(n − 1) ÷ 2.', 'Counting the same team twice (AB and BA).'],
+  'Rectangles and perimeter': ['Perimeter = 2(l + w). Area = l × w. Square diagonal = side × √2.', 'Draw it and label the sides before computing.', 'Using area when it asks for perimeter.'],
+  'Slope and lines': ['Slope = rise ÷ run = (y₂ − y₁) ÷ (x₂ − x₁). In y = mx + b, m is the slope and b is the y-intercept.', 'Subtract y\'s on top and x\'s on the bottom, in the same order.', 'Putting x on top.'],
+  'Mixed math': ['Most questions test one rule. Name it before you compute.', 'If solving is slow, plug in the answer choices, starting from the middle one.', 'Rushing past what the question actually asks for.']
+};
+// Word roots: shown when a vocabulary word contains one
+const ROOTS = [
+  ['ab', 'away from', 1], ['ad', 'toward', 1], ['ambi', 'both', 1], ['ante', 'before', 1], ['anti', 'against', 1], ['bene', 'good, well', 0], ['bell', 'war', 0], ['bi', 'two', 1], ['circum', 'around', 1], ['con', 'with, together', 1], ['com', 'with, together', 1],
+  ['contra', 'against', 1], ['counter', 'against', 1], ['de', 'down, away, remove', 1], ['dis', 'not, apart', 1], ['dys', 'bad', 1], ['e', 'out', 2], ['ex', 'out', 1], ['eu', 'good', 1], ['extra', 'beyond', 1], ['hyper', 'over, too much', 1], ['hypo', 'under', 1],
+  ['il', 'not', 1], ['im', 'not, into', 1], ['in', 'not, into', 1], ['ir', 'not', 1], ['inter', 'between', 1], ['intra', 'within', 1], ['mal', 'bad', 1], ['mis', 'wrong, hate', 1], ['ob', 'against, in the way', 1], ['omni', 'all', 1], ['pan', 'all', 1], ['per', 'through, thoroughly', 1],
+  ['peri', 'around', 1], ['post', 'after', 1], ['pre', 'before', 1], ['pro', 'forward, for', 1], ['re', 'again, back', 1], ['retro', 'backward', 1], ['se', 'apart', 1], ['sub', 'under', 1], ['super', 'above', 1], ['sur', 'over', 1], ['syn', 'together', 1], ['sym', 'together', 1], ['trans', 'across', 1], ['un', 'not', 1],
+  ['acr', 'sharp, bitter', 0], ['acu', 'sharp', 0], ['alacr', 'lively', 0], ['ami', 'friend, love', 0], ['anim', 'mind, spirit', 0], ['amor', 'love', 0], ['anthrop', 'human', 0], ['aud', 'hear', 0], ['belli', 'war', 0], ['cede', 'go, yield', 0], ['ceed', 'go', 0], ['cess', 'go', 0], ['chron', 'time', 0], ['cid', 'kill, cut', 0], ['cis', 'cut', 0],
+  ['claim', 'shout', 0], ['clam', 'shout', 0], ['cred', 'believe', 0], ['dub', 'doubt', 0], ['gnos', 'know', 0], ['laud', 'praise', 0], ['ben', 'good', 0], ['mut', 'change', 0], ['mot', 'move', 0], ['nihil', 'nothing', 0], ['ped', 'foot, child', 0], ['sed', 'sit, settle', 0], ['sol', 'alone, sun', 0], ['taci', 'silent', 0], ['culp', 'blame', 0], ['dict', 'say', 0], ['doc', 'teach', 0], ['dog', 'opinion', 0], ['dol', 'pain, grief', 0], ['duc', 'lead', 0], ['equ', 'equal', 0], ['fid', 'faith, trust', 0], ['flu', 'flow', 0], ['fort', 'strong', 0], ['fract', 'break', 0], ['frag', 'break', 0],
+  ['grat', 'pleasing, thanks', 0], ['greg', 'flock, group', 0], ['jud', 'judge', 0], ['jur', 'law, swear', 0], ['lev', 'light, lift', 0], ['loqu', 'speak', 0], ['luc', 'light', 0], ['lum', 'light', 0], ['magn', 'great', 0], ['mand', 'order', 0], ['mon', 'warn', 0], ['mort', 'death', 0], ['nov', 'new', 0], ['nym', 'name', 0],
+  ['pac', 'peace', 0], ['path', 'feeling', 0], ['pend', 'hang, weigh', 0], ['phil', 'love', 0], ['plac', 'calm, please', 0], ['port', 'carry', 0], ['pug', 'fight', 0], ['pung', 'prick, sharp', 0], ['quer', 'complain', 0], ['rupt', 'break', 0], ['sanct', 'holy', 0], ['sci', 'know', 0], ['scrib', 'write', 0], ['script', 'write', 0],
+  ['sequ', 'follow', 0], ['solv', 'loosen', 0], ['soph', 'wise', 0], ['spec', 'look', 0], ['spic', 'look', 0], ['tac', 'silent', 0], ['tain', 'hold', 0], ['ten', 'hold', 0], ['temp', 'time', 0], ['terr', 'earth, frighten', 0], ['tract', 'pull', 0], ['vac', 'empty', 0], ['ven', 'come', 0], ['ver', 'true', 0], ['verb', 'word', 0],
+  ['vid', 'see', 0], ['vis', 'see', 0], ['viv', 'life', 0], ['vit', 'life', 0], ['voc', 'call, voice', 0], ['vol', 'wish, will', 0], ['volv', 'roll', 0], ['vor', 'eat', 0],
+  ['ous', 'full of', 3], ['ose', 'full of', 3], ['ious', 'full of', 3], ['ful', 'full of', 3], ['less', 'without', 3], ['ate', 'to make or do', 3], ['ify', 'to make', 3], ['ize', 'to make', 3], ['ity', 'state of', 3], ['ment', 'state or act of', 3], ['ism', 'belief, practice', 3], ['phobia', 'fear of', 3], ['cracy', 'rule by', 3]
+];
+function rootsOf(word) {
+  const w = word.toLowerCase(), out = [];
+  // prefixes (1) need at least 3 more letters after them; 'e' (2) only before a consonant; roots (0) anywhere; suffixes (3) at the end
+  const pre = ROOTS.filter(r => r[2] === 1 || r[2] === 2).sort((a, b) => b[0].length - a[0].length).find(r => w.startsWith(r[0]) && w.length - r[0].length >= 4 && (r[2] !== 2 || /^e[bcdfgjlmnrv]/.test(w)));
+  if (pre) out.push(pre);
+  for (const r of ROOTS.filter(r => r[2] === 0).sort((a, b) => b[0].length - a[0].length)) if (r[0].length >= 3 && w.includes(r[0], pre ? pre[0].length - 1 : 0) && !out.some(o => o[2] === 0 && (o[0].includes(r[0]) || r[0].includes(o[0])))) out.push(r);
+  const suf = ROOTS.filter(r => r[2] === 3).sort((a, b) => b[0].length - a[0].length).find(r => w.endsWith(r[0]) && w.length - r[0].length >= 4);
+  if (suf) out.push(suf);
+  return out.slice(0, 3);
+}
+// other bank words that share a root, so one lesson helps with several words
+function rootFamily(word, roots) {
+  if (!POOL || !POOL.wk) return [];
+  const heads = new Set(); const out = [];
+  for (const e of POOL.wk) { const m = /^p?wk([A-Z]+)/.exec(e.key); if (m) heads.add(m[1]); }
+  for (const r of roots.filter(r => r[2] === 0)) for (const h of heads) if (h !== word.toUpperCase() && h.toLowerCase().includes(r[0]) && out.length < 4 && !out.includes(h)) out.push(h);
+  return out;
+}
+function lessonHtml(it, picked) {
+  const ty = itemType(it), L5x = 'ABCDE', you = picked != null && it.ch[picked] != null ? strip(it.ch[picked]) : '';
+  const right = strip(it.ch[it.a]);
+  let L = LESSON[ty] || MATH_HOW[ty], extra = '';
+  if (it.sub === 'wk') {
+    const word = strip(it.q).replace(/^Closest in meaning:\s*/i, '').split(' ')[0];
+    const roots = rootsOf(word), fam = rootFamily(word, roots);
+    L = ['<b>' + esc(word) + '</b> means <b>' + esc(right) + '</b>' + (you ? ', not “' + esc(you) + '”' : '') + '.',
+      'Cover the choices, define the word in your own words, then pick the closest match. Make a quick sentence that links the word to its meaning: it sticks better than the definition alone.',
+      'Choices that are the opposite of the word, or that sound like it. Test writers plant both.'];
+    if (roots.length) extra += '<p class="lroot"><b>Break it down:</b> ' + roots.map(r => '<span class="rt">' + r[0] + (r[2] === 1 || r[2] === 2 ? '-' : r[2] === 3 ? '' : '') + '</span> = ' + r[1]).join(' · ') + '</p>';
+    if (fam.length) extra += '<p class="lroot"><b>Same root:</b> ' + fam.map(esc).join(', ') + '</p>';
+    extra += '<p class="lroot mut">It\'s in your vocab review now and comes back tomorrow.</p>';
+  }
+  if (it.sub === 'va') extra += '<p class="lroot mut">Analogies you miss go into your vocab review too.</p>';
+  if (it.sub === 'tr') L = ['X runs across the top; Y runs down the left side. Find X first, then Y, and read where they meet.',
+    'Put one finger on the X column and slide down to the Y row. Watch the signs: −3 and +3 are different columns.', 'Neighboring cells. The wrong choices are usually one row or one column off, so double-check both lines.'];
+  if (it.sub === 'bc') L = ['Count every block that touches the numbered one: above, below, on each side and at the ends.',
+    'Check three places in order: the layer below, the same layer, the layer above. A block lying across others in the next layer touches each one it crosses.', 'Missing the hidden blocks underneath, or counting blocks that only meet at a corner (corners don\'t count).'];
+  if (it.sub === 'ic') { L = icLesson(it, picked); }
+  if (!L) return '';
+  return '<div class="lesson"><div class="lhead">📘 Mini lesson · ' + esc(ty) + '</div>' +
+    '<p><b>The idea:</b> ' + L[0] + '</p><p><b>Next time:</b> ' + L[1] + '</p><p><b>Watch for:</b> ' + L[2] + '</p>' + extra +
+    (['tr', 'ic', 'bc', 'f'].includes(it.sub) ? '<button class="btn ghost sm" data-drill="' + it.sub + '|' + esc(ty) + '">Practice 5 more like this</button>'
+      : '<button class="btn ghost sm" data-drill="' + it.sub + '|' + esc(ty) + '">Practice more ' + esc(ty.toLowerCase()) + '</button>') + '</div>';
+}
+function icLesson(it, picked) {
+  return ['Each dial answers one question. The <b>compass</b> says which way the nose points (N = away from you, S = toward you, E = right, W = left). The <b>horizon</b> says climb or dive (little plane above or below the line) and the bank (which wing is low).',
+    'Go in order and cross out choices at each step: 1) heading from the compass, 2) climb, dive or level, 3) bank. The bank pointer works backwards: if it sits LEFT of the top mark, the aircraft is banking RIGHT.',
+    'Reading the horizon backwards. The horizon tilts the opposite way to the wings: when the aircraft banks right, the line\'s right end rises, so the brown ground climbs up the RIGHT side of the dial.'];
+}
+
+/* ================= v6: quick toggles, sync between devices, storage that survives updates ================= */
+const K_PREF = 'afoqt-prefs-v1', K_SYNC = 'afoqt-sync-v1';
+const AUTO = [['off', 'Off'], ['ok', 'After correct'], ['all', 'Every answer']];
+const prefs = () => { const p = LS.get(K_PREF, {}); if (!p.auto) p.auto = 'ok'; if (p.lessons === undefined) p.lessons = true; if (p.filt === undefined) p.filt = innerWidth >= 900; return p; };
+const setPref = (k, v) => { const p = prefs(); p[k] = v; LS.set(K_PREF, p); applyPrefs(); };
+function applyPrefs() { document.body.classList.toggle('big', !!prefs().big); }
+
+/* ---------- ask the browser not to clear our data (Safari otherwise may after 7 days without a visit) ---------- */
+let STORE_OK = null;
+if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => p || navigator.storage.persist()).then(p => { STORE_OK = p; }).catch(() => {});
+const STANDALONE = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+/* ---------- everything that makes up "your progress" ---------- */
+const SYNC_KEYS = { shell: K_SHELL, practice: K_PRACT, drills: K_DRILL, quick: K_QP, skill: K_SKILL, vocab: K_SRS, mock: K_MOCK, prefs: K_PREF };
+function snapshot() { const data = {}; for (const n in SYNC_KEYS) data[n] = LS.get(SYNC_KEYS[n], {}); return { app: 'afoqt-prep', v: 2, saved: new Date().toISOString(), data }; }
+function hashOf(o) { const s = JSON.stringify(o); let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length; }
+function answeredCount() { const q = LS.get(K_QP, {}), k = LS.get(K_SKILL, {}); return Math.max(q.total || 0, k.n || 0); }
+
+/* Merge two copies of your progress (b is the newer one). Score history is combined from both;
+   for counters, the copy with more answers wins; for settings and anything else, the newer copy wins. */
+const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+const isRec = x => isObj(x) && (typeof x.t === 'number' || typeof x.d === 'number');
+const isLeaf = o => Object.values(o).every(v => !isObj(v) && (!Array.isArray(v) || v.every(x => !isObj(x))));
+function mergeVal(a, b, key) {
+  if (a === undefined || a === null) return b;
+  if (b === undefined || b === null) return a;
+  if (Array.isArray(a) && Array.isArray(b)) {
+    const all = a.concat(b);
+    if (all.length && all.every(isRec)) { const seen = new Set(), out = []; for (const x of all) { const k = JSON.stringify(x); if (!seen.has(k)) { seen.add(k); out.push(x); } } return out.sort((x, y) => (x.t || x.d) - (y.t || y.d)); }
+    return b;
+  }
+  if (isObj(a) && isObj(b)) {
+    if (typeof a.n === 'number' && typeof b.n === 'number' && isLeaf(a) && isLeaf(b)) return a.n > b.n ? a : b;
+    const out = {}; for (const k of new Set(Object.keys(a).concat(Object.keys(b)))) out[k] = mergeVal(a[k], b[k], k); return out;
+  }
+  if (typeof a === 'number' && typeof b === 'number' && ['n', 'total', 'mastered', 'seeded'].includes(key)) return Math.max(a, b);
+  return b;
+}
+function mergeSnap(older, newer) { const data = {}; for (const n in SYNC_KEYS) data[n] = mergeVal((older.data || {})[n] || {}, (newer.data || {})[n] || {}, n); return { app: 'afoqt-prep', v: 2, saved: new Date().toISOString(), data }; }
+function applySnap(s) {
+  for (const n in SYNC_KEYS) if (s.data[n] !== undefined) LS.set(SYNC_KEYS[n], s.data[n]);
+  RV = null; MS = null; applyPrefs();
+  for (const v in frames) if (frames[v].srcdoc && !busy(v)) { try { win(v).appHome(); } catch (e) {} }
+  if (cur === 'home') renderHome(); else if (cur === 'quick' && QS && QS.it) renderQuick(); else if (cur === 'report') renderReport();
+}
+// a test, mock or vocab review is in the middle of something: don't swap data under it
+const midTask = () => busy('practice') || busy('drills') || !!(mkLoad().cur);
+
+/* ---------- sync through a private GitHub Gist ---------- */
+const GH = 'https://api.github.com', GFILE = 'afoqt-progress.json', GDESC = 'AFOQT Prep progress (synced by the app; keep this secret gist)';
+const syncState = () => LS.get(K_SYNC, {});
+const syncSave = s => LS.set(K_SYNC, s);
+let SYNCING = null, syncMsg = '';
+async function gh(path, opt = {}) {
+  const s = syncState();
+  const r = await fetch(GH + path, { ...opt, cache: 'no-store', headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + s.tok, ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } });
+  if (r.status === 401) throw new Error('auth');
+  if (r.status === 404) throw new Error('404');
+  if (!r.ok) throw new Error('http ' + r.status);
+  return r.json();
+}
+async function findGist() {
+  for (let page = 1; page < 6; page++) {
+    const list = await gh('/gists?per_page=100&page=' + page);
+    const g = list.find(x => x.files && x.files[GFILE]);
+    if (g) return g.id;
+    if (list.length < 100) break;
+  }
+  return null;
+}
+async function readGist(id) {
+  const g = await gh('/gists/' + id), f = g.files[GFILE];
+  if (!f) return null;
+  let txt = f.content;
+  if (f.truncated) txt = await (await fetch(f.raw_url, { cache: 'no-store' })).text();
+  try { const d = JSON.parse(txt); return d && d.app === 'afoqt-prep' ? d : null; } catch (e) { return null; }
+}
+async function writeGist(id, snap) {
+  const body = JSON.stringify({ description: GDESC, files: { [GFILE]: { content: JSON.stringify(snap) } } });
+  if (id) { await gh('/gists/' + id, { method: 'PATCH', body }); return id; }
+  const g = await gh('/gists', { method: 'POST', body: JSON.stringify({ description: GDESC, public: false, files: { [GFILE]: { content: JSON.stringify(snap) } } }) });
+  return g.id;
+}
+// force: 'push' overwrites the cloud copy with this device (used after "clear all progress")
+function syncNow(force) {
+  const s = syncState(); if (!s.tok) return Promise.resolve();
+  if (SYNCING) return SYNCING;
+  SYNCING = (async () => {
+    try {
+      syncMsg = 'Syncing…'; paintSync();
+      if (!s.gid) s.gid = await findGist();
+      const local = snapshot(), lh = hashOf(local.data), dirty = lh !== s.hash;
+      let remote = null;
+      if (s.gid) { try { remote = await readGist(s.gid); } catch (e) { if (e.message === '404') { s.gid = null; } else throw e; } }
+      if (force === 'push' || !remote) {
+        s.gid = await writeGist(s.gid, local); s.hash = lh; s.rsaved = local.saved;
+      } else {
+        const rchanged = remote.saved !== s.rsaved;
+        if (rchanged && !dirty) { if (!midTask()) { applySnap(remote); s.hash = hashOf(snapshot().data); s.rsaved = remote.saved; } }
+        else if (rchanged && dirty) {
+          if (!midTask()) { const m = mergeSnap(remote, local); applySnap(m); s.gid = await writeGist(s.gid, m); s.hash = hashOf(snapshot().data); s.rsaved = m.saved; }
+        } else if (dirty) { s.gid = await writeGist(s.gid, local); s.hash = lh; s.rsaved = local.saved; }
+      }
+      s.last = Date.now(); s.err = ''; syncSave({ ...syncState(), ...s }); syncMsg = '';
+    } catch (e) {
+      const st = syncState(); st.err = e.message === 'auth' ? 'GitHub turned down the sync key. It may have expired or been deleted; paste a new one.' : navigator.onLine === false ? 'Offline. Progress is saved on this device and will sync when you\'re back online.' : 'Couldn\'t reach GitHub just now. Will retry.'; syncSave(st); syncMsg = '';
+    } finally { SYNCING = null; paintSync(); }
+  })();
+  return SYNCING;
+}
+async function syncConnect(tok) {
+  tok = (tok || '').trim();
+  if (!/^(ghp_|github_pat_|gho_)[A-Za-z0-9_]{20,}$/.test(tok)) { syncMsg = 'That doesn\'t look like a GitHub token. It starts with ghp_ or github_pat_.'; paintSync(); return; }
+  syncSave({ tok }); syncMsg = 'Connecting…'; paintSync();
+  try { await gh('/gists?per_page=1'); } catch (e) { syncSave({}); syncMsg = e.message === 'auth' ? 'GitHub turned down that key. Check that you copied all of it and ticked "gist".' : 'Couldn\'t reach GitHub. Check your connection and try again.'; paintSync(); return; }
+  await syncNow(); syncMsg = syncState().err ? '' : 'Connected. This device now syncs automatically.'; paintSync();
+}
+function syncOff() { syncSave({}); syncMsg = 'Sync is off on this device. Your progress stays here.'; paintSync(); }
+// sync when the app opens, when you come back to it, every 20 seconds while something changed, and when you leave
+let lastPull = 0;
+function syncTick(pull) {
+  const s = syncState(); if (!s.tok || SYNCING) return;
+  const dirty = hashOf(snapshot().data) !== s.hash;
+  if (dirty || pull || Date.now() - lastPull > 5 * 60e3) { lastPull = Date.now(); syncNow(); }
+}
+setInterval(() => syncTick(false), 20e3);
+document.addEventListener('visibilitychange', () => syncTick(document.visibilityState === 'visible'));
+addEventListener('pagehide', () => syncTick(false));
+setTimeout(() => syncTick(true), 800);
+
+function ago(t) { const s = (Date.now() - t) / 1000; return s < 60 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : new Date(t).toLocaleDateString(); }
+function syncCard() {
+  const s = syncState(), n = answeredCount();
+  const where = IOS ? (STANDALONE ? 'the Home Screen app' : 'Safari') : (STANDALONE ? 'the installed app' : 'this browser');
+  const storeLine = '<p class="small mut" style="margin:0 0 10px">On this device (' + where + '): <b>' + n + '</b> questions answered. ' +
+    (IOS ? 'On iPhone, the Home Screen app and Safari keep <b>separate</b> progress, so always open it the same way. ' : '') +
+    (s.tok ? '' : STORE_OK === false && IOS && !STANDALONE ? 'Safari can erase a site\'s saved data after 7 days without a visit; sync or the Home Screen app avoids that. ' : '') + '</p>';
+  const head = '<section class="card tools" id="synccard"><h2>Sync between your phone and laptop</h2>' + storeLine;
+  const foot = '<p class="small" id="syncmsg" aria-live="polite">' + esc(syncMsg) + '</p>' +
+    '<details class="tdet"><summary>Backup file (works without sync)</summary><div class="row" style="margin:6px 0"><button class="btn ghost sm" id="exp">Save backup file</button><label class="btn ghost sm" style="display:inline-flex;align-items:center">Load backup file<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="btn ghost sm" id="reset">Clear all progress</button></div><p class="small" id="toolmsg" aria-live="polite"></p></details></section>';
+  if (s.tok) return head + '<p><span class="pill" style="background:var(--ok);color:#fff">On</span> ' + (s.last ? 'Last synced ' + ago(s.last) + '.' : 'Not synced yet.') + (s.err ? ' <span style="color:var(--bad)">' + esc(s.err) + '</span>' : '') + '</p>' +
+    '<p class="small mut">Progress saves to a private (secret) gist on your GitHub account and merges automatically when you open the app on either device. Score history from both devices is combined.</p>' +
+    '<div class="row"><button class="btn sm" id="syncgo">Sync now</button><button class="btn ghost sm" id="syncoff">Turn off on this device</button></div>' + foot;
+  return head +
+    '<p class="small" style="margin-top:0">Do this once on each device (about 2 minutes). Your progress then follows you between phone and laptop, and an update or a cleared browser can\'t wipe it.</p>' +
+    '<ol class="steps small"><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=AFOQT%20Prep%20sync" target="_blank" rel="noopener"><b>Create a sync key on GitHub</b></a>. Sign in, set <b>Expiration</b> to "No expiration", leave only <b>gist</b> ticked, then tap <b>Generate token</b>.</li><li>Copy the key (starts with <code>ghp_</code>) and paste it here.</li><li>Do the same on your other device. You can make a new key there or reuse this one.</li></ol>' +
+    '<div class="row" style="margin-top:8px"><input id="synctok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_…" style="flex:1 1 220px;font:inherit;font-size:15px;padding:8px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px"><button class="btn sm" id="syncon">Connect</button></div>' +
+    '<p class="small mut">The key can only read and write gists, not your code or account. It\'s stored only on this device.</p>' + foot;
+}
+function paintSync() { const c = document.getElementById('synccard'); if (c && cur === 'home') { const v = (document.getElementById('synctok') || {}).value; c.outerHTML = syncCard(); if (v && document.getElementById('synctok')) document.getElementById('synctok').value = v; } }
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.id === 'syncon') syncConnect(document.getElementById('synctok').value);
+  if (t.id === 'syncgo') { lastPull = Date.now(); syncNow(); }
+  if (t.id === 'syncoff') { if (t.dataset.sure) syncOff(); else { t.dataset.sure = 1; t.textContent = 'Tap again to turn off'; } }
+});
+document.addEventListener('keydown', e => { if (e.target.id === 'synctok' && e.key === 'Enter') syncConnect(e.target.value); });
+
+/* ---------- Quick Play controls ---------- */
+function qControls(q) {
+  const P = prefs(), td = q.days[iso(today())] || { n: 0, c: 0 };
+  const g = QGROUP.find(x => x[0] === q.group), gsubs = g[2], only = gsubs.includes(q.only) ? q.only : '';
+  const what = q.focus ? null : g[1] + (only ? ' · ' + QSUB[only][2] : '');
+  const auto = AUTO.find(a => a[0] === P.auto)[1];
+  return '<div class="qbar"><div class="qmini"><span title="day streak">🔥 <b>' + streak(q) + '</b></span><span><b>' + td.n + '</b> today</span><span><b>' + (QS.n ? QS.c + '/' + QS.n : '–') + '</b> this session</span>' + (q.speed ? '<span><b>' + (QS.pn ? QS.po + '/' + QS.pn : '–') + '</b> on pace</span>' : '') + '</div>' +
+    (what ? '<button class="qchip filt" id="qfilt" aria-expanded="' + !!P.filt + '">🎯 ' + esc(what) + ' <span aria-hidden="true">' + (P.filt ? '▴' : '▾') + '</span></button>' : '') + '</div>' +
+    (q.focus ? '<div class="qfocus"><span><b>Focus:</b> ' + esc(q.focus.type) + ' · ' + SUBNAME[q.focus.sub] + (q.focus.n ? ' · ' + q.focus.c + '/' + q.focus.n + ' so far' : '') + '</span><button class="btn sm" id="qfocusoff">Back to mixed</button></div>' : '') +
+    (!q.focus && P.filt ? '<div class="qpanel"><div class="chipsel" role="group" aria-label="What to practice">' + QGROUP.map(x => '<button data-qg="' + x[0] + '" aria-pressed="' + (q.group === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
+      (gsubs.length > 1 && q.group !== 'mix' ? '<div class="chipsel subsel" role="group" aria-label="Narrow to one subtest"><button data-qonly="" aria-pressed="' + !only + '">Mixed</button>' + gsubs.map(k => '<button data-qonly="' + k + '" aria-pressed="' + (only === k) + '">' + QSUB[k][2] + '</button>').join('') + '</div>' : '') + '</div>' : '') +
+    '<div class="qtog" role="group" aria-label="Quick settings">' +
+    '<button id="qauto" aria-pressed="' + (P.auto !== 'off') + '" title="Jump to the next question after you answer">⚡ Auto-next: ' + auto + '</button>' +
+    '<button id="qless" aria-pressed="' + !!P.lessons + '" title="Show a short lesson when you miss">📘 Lessons ' + (P.lessons ? 'on' : 'off') + '</button>' +
+    '<button class="spd" id="qspeed" aria-pressed="' + !!q.speed + '">⏱ Speed mode</button>' +
+    '<button id="qbig" aria-pressed="' + !!P.big + '">A+ Bigger text</button>' +
+    (QS.prev && !QS.showPrev && QS.picked === null ? '<button id="qprev" aria-pressed="false">↩ Last question</button>' : '') + '</div>';
+}
+function qItemHtml(it, picked, q, isPrev) {
+  const P = prefs(), done = picked !== null, L = 'ABCDE', ok = picked === it.a;
+  const short = !it.pics && it.ch.length <= 5 && it.ch.every(c => strip(c).length <= 5);
+  const opt = (c, i) => { const cls = done ? (i === it.a ? ' ok' : i === picked ? ' bad' : '') : ''; return '<button class="qo' + cls + '"' + (isPrev ? '' : ' data-qa="' + i + '"') + (done ? ' disabled' : '') + '><span class="bub">' + L[i] + '</span><span>' + c + '</span></button>'; };
+  const fig = (it.pass ? '<details class="qpass"' + (done && it.pn > 1 && innerWidth < 900 ? '' : ' open') + '><summary>' + esc(it.ptitle) + ' (tap to show or hide)</summary><p>' + it.pass + '</p></details>' : '') + (it.top || '') + (it.table ? '<div class="qtable">' + it.table + '</div>' : '');
+  return '<div class="qbody' + (fig ? ' hasfig' : '') + (it.sub === 'tr' ? ' istr' : '') + (it.pass ? ' ispass' : '') + '">' +
+    '<p class="qtag">' + (isPrev ? 'Last question · ' : '') + QSUB[it.sub][0] + (['ar', 'mk', 'va', 'rc', 'ps', 'ai'].includes(it.sub) ? ' · <span style="text-transform:none;letter-spacing:0;font-weight:600">' + esc(itemType(it)) + '</span>' : '') + (it.pt ? ' · question ' + it.pn + ' of ' + it.pt + ' on this passage' : '') + (it.again ? '<span class="again">Missed earlier, try again</span>' : '') + '</p>' +
+    (fig ? '<div class="qfig2">' + fig + '</div>' : '') +
+    '<div class="qstem">' + (it.sub === 'wk' ? '<div class="mut" style="font-size:15px;font-weight:500">' + QSUB.wk[1] + ':</div>' : '') + it.q + '</div>' +
+    '<div class="qopts' + (it.pics ? ' pics' : '') + (short ? ' short' : '') + '">' + it.ch.map(opt).join('') + '</div>' +
+    (done ? '<div class="qfb' + (ok ? '' : ' wrong') + '"><b>' + (ok ? 'Correct.' : 'Answer: ' + L[it.a] + '.' + (it.noq ? '' : ' It will come back in a few questions.')) + '</b>' + (q.speed && !isPrev && QS.secs ? paceNote(QS.secs, it.sub) : '') + explainHtml(it) + (!ok && P.lessons ? lessonHtml(it, picked) : '') + '</div>' : '') +
+    '</div>';
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t || !QS) return;
+  if (t.id === 'qfilt') { setPref('filt', !prefs().filt); renderQuick(); }
+  if (t.id === 'qauto') { const i = AUTO.findIndex(a => a[0] === prefs().auto); setPref('auto', AUTO[(i + 1) % AUTO.length][0]); renderQuick(); }
+  if (t.id === 'qless') { setPref('lessons', !prefs().lessons); renderQuick(); }
+  if (t.id === 'qbig') { setPref('big', !prefs().big); renderQuick(); }
+  if (t.id === 'qprev') { QS.showPrev = true; renderQuick(); scrollTo({ top: 0 }); }
+  if (t.id === 'qback') { QS.showPrev = false; renderQuick(); scrollTo({ top: 0 }); }
+  if (t.id === 'qmissed') { QS.showPrev = true; QS.missNote = null; renderQuick(); scrollTo({ top: 0 }); }
+});
+applyPrefs();
+
+/* one-tap Quick Play buttons next to each subtest */
+function qpBtn(id) { const k = String(id).toLowerCase(), g = QGROUP.find(x => x[0] !== 'mix' && x[2].includes(k)); return g ? '<button class="qpb" data-qgo="' + g[0] + ':' + k + '" title="Quick Play: ' + SUBNAME[k] + '" aria-label="Quick Play ' + SUBNAME[k] + '">▶</button>' : ''; }
 
 /* guide task checkboxes */
 document.querySelectorAll('#guidebody input[type=checkbox]').forEach((c, i) => { c.dataset.task = 'g' + i; c.checked = !!shell().tasks['g' + i]; });
