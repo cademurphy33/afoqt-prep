@@ -1140,8 +1140,10 @@ const FACTS = {
 /* ---------- Quick Play: endless untimed feed ---------- */
 const K_QP = 'afoqt-quick-v1';
 const QSUB = { wk: ['Word Knowledge', 'Closest in meaning', 'Vocab'], va: ['Verbal Analogies', 'Complete the analogy', 'Analogies'], ar: ['Arithmetic Reasoning', 'Word problem', 'Arithmetic'], mk: ['Math Knowledge', 'Solve', 'Math Knowledge'], f: ['Formula flashcards', 'Recall the formula', 'Formulas'], rc: ['Reading Comprehension', 'Answer from the passage', 'Reading'], ps: ['Physical Science', 'Science', 'Science'], sj: ['Situational Judgment', 'Pick the action', 'Judgment'], tr: ['Table Reading', 'Find the value', 'Table Reading'], ic: ['Instrument Comprehension', 'Match the aircraft', 'Instruments'], bc: ['Block Counting', 'Count the touches', 'Blocks'], ai: ['Aviation Information', 'Aviation', 'Aviation Info'], rt: ['Word roots', 'Word parts', 'Roots'], mm: ['Mental math', 'No paper', 'Mental math'] };
-const QGROUP = [['mix', 'All', Object.keys(QSUB)], ['verbal', 'Verbal', ['wk', 'va', 'rt']], ['math', 'Math', ['ar', 'mk', 'f', 'mm']], ['read', 'Reading + Science', ['rc', 'ps']], ['sj', 'Judgment', ['sj']], ['avi', 'Spatial + Aviation', ['tr', 'ic', 'bc', 'ai']]];
+// 17X = the five subtests behind Verbal, Quantitative and Academic Aptitude, the skills that feed them, and a little Situational Judgment (reported separately)
+const QGROUP = [['mix', 'All', Object.keys(QSUB)], ['17x', '17X', ['va', 'ar', 'wk', 'mk', 'rc', 'f', 'rt', 'mm', 'sj']], ['verbal', 'Verbal', ['wk', 'va', 'rt']], ['math', 'Math', ['ar', 'mk', 'f', 'mm']], ['read', 'Reading + Science', ['rc', 'ps']], ['sj', 'Judgment', ['sj']], ['avi', 'Spatial + Aviation', ['tr', 'ic', 'bc', 'ai']]];
 const QOLD = { vocab: ['verbal', 'wk'], ana: ['verbal', 'va'], form: ['math', 'f'] };   // groups from the first version of Quick Play
+const homeGroup = k => QGROUP.find(g => g[0] !== 'mix' && g[0] !== '17x' && g[2].includes(k));   // the topic group a subtest belongs to
 const qSubs = q => { const g = QGROUP.find(x => x[0] === q.group)[2]; return q.only && g.includes(q.only) ? [q.only] : g; };
 const qpLoad = () => { const q = LS.get(K_QP, {}); if (QOLD[q.group]) [q.group, q.only] = QOLD[q.group]; if (q.group && !QGROUP.some(g => g[0] === q.group)) q.group = 'mix'; q.days = q.days || {}; q.items = q.items || {}; q.sub = q.sub || {}; q.queue = q.queue || []; q.total = q.total || 0; q.recent = q.recent || []; q.group = q.group || 'mix'; return q; };
 const qpSave = q => LS.set(K_QP, q);
@@ -1193,8 +1195,9 @@ function nextItem() {
   // 3. choose a subtest, leaning toward the ones you miss more
   // "All" leans on the subtests that feed the 17X composites (Verbal, Quantitative, Academic Aptitude)
   const base = { wk: 1.2, va: 1, ar: 1, mk: 1, rc: .7, f: .45, rt: .35, mm: .35, ps: .5, sj: .4, tr: .25, ic: .25, bc: .25, ai: .3 };
-  // inside a filter group, subtests share evenly (reading comes 3 questions at a time, so it gets less)
-  if (q.group !== 'mix') for (const k in base) base[k] = k === 'rc' ? .45 : k === 'f' ? .45 : 1;
+  // 17X keeps those weights; inside a topic group, subtests share evenly (reading comes 3 questions at a time, so it gets less in both)
+  if (q.group === '17x') base.rc = .45;
+  else if (q.group !== 'mix') for (const k in base) base[k] = k === 'rc' ? .45 : k === 'f' ? .45 : 1;
   const sub = pickWeighted(subs, k => base[k] * (0.6 + 1.4 * (q.sub[k] ? q.sub[k].e : .3)));
   if (sub === 'f') return formulaItem(q);
   if (sub === 'tr' || sub === 'ic' || sub === 'bc') return genItem(sub);
@@ -1450,7 +1453,7 @@ function focusItem(q) {
   const recent = new Set(q.recent), fresh = cands.filter(e => !recent.has(e.key));
   return poolEntryItem(sub, pickWeighted(fresh.length ? fresh : cands, e => itemWeight(q, e.key)));
 }
-function setFocus(sub, type) { const q = qpLoad(); q.focus = type ? { sub, type, n: 0, c: 0 } : null; if (!type) { q.group = QGROUP.find(g => g[2].includes(sub) && g[0] !== 'mix')[0]; q.only = sub; } qpSave(q); if (QS) { QS.it = null; QS.rc = null; } go('quick'); }
+function setFocus(sub, type) { const q = qpLoad(); q.focus = type ? { sub, type, n: 0, c: 0 } : null; if (!type) { q.group = homeGroup(sub)[0]; q.only = sub; } qpSave(q); if (QS) { QS.it = null; QS.rc = null; } go('quick'); }
 
 /* ---------- weak-spot report ---------- */
 function renderReport() {
@@ -2124,7 +2127,7 @@ document.addEventListener('click', e => {
 applyPrefs();
 
 /* one-tap Quick Play buttons next to each subtest */
-function qpBtn(id) { const k = String(id).toLowerCase(), g = QGROUP.find(x => x[0] !== 'mix' && x[2].includes(k)); return g ? '<button class="qpb" data-qgo="' + g[0] + ':' + k + '" title="Quick Play: ' + SUBNAME[k] + '" aria-label="Quick Play ' + SUBNAME[k] + '">▶</button>' : ''; }
+function qpBtn(id) { const k = String(id).toLowerCase(), g = homeGroup(k); return g ? '<button class="qpb" data-qgo="' + g[0] + ':' + k + '" title="Quick Play: ' + SUBNAME[k] + '" aria-label="Quick Play ' + SUBNAME[k] + '">▶</button>' : ''; }
 
 /* ================= v7: in-depth review, "I guessed", rising difficulty, roots, mental math, progress chart, saved items, hands-free vocab ================= */
 const noKeys = e => !!document.querySelector('dialog[open]') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey;
